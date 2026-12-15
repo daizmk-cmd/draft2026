@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAKONE EKIDEN DRAFT 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M4 22l7-11 4 6 3-4 6 9z' fill='none' stroke='%23E50914' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="appicon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="箱根駅伝ドラフト">
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDh-2-vXUJMOrcwLAyG7Bz6PEUXa-VsPR4",
+  authDomain: "draft-app-e068a.firebaseapp.com",
+  databaseURL: "https://draft-app-e068a-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "draft-app-e068a",
+  storageBucket: "draft-app-e068a.firebasestorage.app",
+  messagingSenderId: "462652874872",
+  appId: "1:462652874872:web:23c95bf523d0791e788d8d",
+  measurementId: "G-GBMZ1M5LZT"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+const DB_KEY = "hakone2027";
+window._fbSet = (data) => set(ref(db, DB_KEY), data);
+window._fbUpdate = (data) => update(ref(db, DB_KEY), data);
+window._fbListen = (cb) => onValue(ref(db, DB_KEY), snap => cb(snap.val()));
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#141414;--s1:#1f1f1f;--s2:#2a2a2a;--s3:#333;--bdr:#333;--bdr2:#444;
+  --gold:#f6c945;--gf:rgba(255,255,255,.06);
+  --txt:#fff;--muted:#a0a0a0;--mute2:#666;
+  --nf:#E50914;--nf2:#ff3a44;
+  --p1:#3ecf8e;--p2:#b06fe0;--p3:#4a90e2;--p4:#E50914;
+  --f1:rgba(62,207,142,.13);--f2:rgba(176,111,224,.13);--f3:rgba(74,144,226,.13);--f4:rgba(229,9,20,.13);
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans JP',sans-serif;display:flex;flex-direction:column}
+.hdr{background:#000;border-bottom:3px solid var(--nf);padding:0 16px;height:54px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.hdr-t{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.14em;color:#fff;text-shadow:2px 2px 15px rgba(229,9,20,.5)}
+.hdr-s{font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:.05em}
+.dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:4px;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.sync-btn{background:none;border:1px solid var(--bdr2);border-radius:4px;padding:4px 10px;color:var(--muted);font-size:11px;cursor:pointer;font-family:inherit;transition:.12s}
+.sync-btn:hover{color:#fff;border-color:#fff}
+.nav{background:#000;border-bottom:1px solid var(--bdr);display:flex;flex-shrink:0}
+.nb{flex:1;padding:11px 3px 9px;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);font-size:9px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.12s;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.nb .ni{font-size:15px;display:flex;align-items:center;justify-content:center;height:20px}
+.nb .ni svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .12s}
+.nb.on .ni svg{transform:translateY(-1px) scale(1.06)}.nb.on{color:#fff;border-bottom-color:var(--nf)}
+.nb:hover{color:#fff}
+.main{flex:1;overflow-y:auto}
+.pg{display:none;padding:14px;max-width:560px;margin:0 auto}
+.pg.on{display:block}
+.card{background:var(--s1);border:1px solid var(--bdr);border-radius:8px;padding:14px;margin-bottom:11px}
+.ch{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.12em;color:#fff;margin-bottom:11px;display:flex;align-items:center;gap:8px;text-transform:uppercase}
+.ch::before{content:'';width:3px;height:16px;background:var(--nf);border-radius:2px;flex-shrink:0}
+.ch::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.hero{background:linear-gradient(135deg,#1a1a1a,#222);border:1px solid var(--bdr2);border-top:3px solid var(--nf);border-radius:8px;padding:20px 16px;margin-bottom:13px;text-align:center}
+.hr{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.1em;color:#fff;line-height:1.05}
+.hd{font-size:12px;color:var(--muted);margin-top:6px}
+.hw{font-size:18px;font-weight:900;margin-top:8px;color:#fff}
+.hn{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}
+.c1{color:var(--p1)}.c2{color:var(--p2)}.c3{color:var(--p3)}.c4{color:var(--p4)}
+.bg1{background:var(--f1)}.bg2{background:var(--f2)}.bg3{background:var(--f3)}.bg4{background:var(--f4)}
+.bcrd1{border-color:rgba(62,207,142,.35)!important}.bcrd2{border-color:rgba(176,111,224,.35)!important}
+.bcrd3{border-color:rgba(74,144,226,.35)!important}.bcrd4{border-color:rgba(229,9,20,.35)!important}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.pl-btn{padding:18px 10px;border-radius:8px;border:2px solid var(--bdr2);background:var(--s2);cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;transition:.13s;text-align:center;color:#fff}
+.pl-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.5);border-color:#555}
+.pl-btn:disabled{opacity:.45;cursor:default}
+.pl-btn-sub{font-size:10px;font-weight:400;margin-top:4px;opacity:.75}
+.ss-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ss-card{border-radius:8px;padding:11px 12px;border:2px solid var(--bdr);text-align:center}
+.ss-card.done{border-color:rgba(62,207,142,.5);background:rgba(62,207,142,.07)}
+.ss-card.waiting{border-color:var(--bdr);background:var(--s2)}
+.ss-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.ss-badge{font-size:12px}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.rv-card{border-radius:8px;padding:13px;border:2px solid var(--bdr);background:var(--s2);text-align:center}
+.rv-card.conflict{border-color:rgba(229,9,20,.7);background:rgba(229,9,20,.07);animation:cpulse 2s ease-in-out infinite}
+.rv-card.ok{border-color:rgba(62,207,142,.5);background:rgba(62,207,142,.06)}
+@keyframes cpulse{0%,100%{opacity:1}50%{opacity:.8}}
+.rv-player{font-size:11px;font-weight:700;margin-bottom:6px}
+.rv-school{font-size:15px;font-weight:900;line-height:1.2}
+.rv-r1{font-size:10px;color:var(--muted);margin-top:4px}
+.rv-tag{display:inline-block;font-size:9px;padding:2px 7px;border-radius:3px;margin-top:6px;font-weight:700;letter-spacing:.05em}
+.tag-ok{background:rgba(62,207,142,.2);color:#6ee7b7}
+.tag-ng{background:rgba(229,9,20,.2);color:#fca5a5}
+.cfl-box{background:rgba(229,9,20,.07);border:1px solid rgba(229,9,20,.3);border-radius:8px;padding:12px;margin-bottom:10px}
+.cfl-title{font-size:12px;color:#fca5a5;font-weight:700;margin-bottom:9px}
+.cfl-players{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cfl-p{padding:6px 13px;border-radius:6px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.15)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sb{background:var(--s2);border:1px solid var(--bdr);border-radius:7px;padding:9px 10px;cursor:pointer;text-align:left;transition:.13s;width:100%}
+.sb:hover:not(:disabled){border-color:#fff;background:var(--gf);transform:translateY(-1px)}
+.sb:disabled{opacity:.4;cursor:not-allowed}
+.sn{font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ss2{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+.seedb{font-size:8px;padding:1px 5px;border-radius:3px;font-weight:700;letter-spacing:.03em}
+.seed-s{background:rgba(246,201,69,.18);color:var(--gold)}
+.seed-y{background:rgba(74,144,226,.2);color:#93c5fd}
+.dcls{font-size:8px;padding:1px 5px;border-radius:3px;font-weight:700;background:var(--s3);color:#cbd5e1}
+.boko{font-size:8px;padding:1px 5px;border-radius:3px;font-weight:700;background:rgba(229,9,20,.18);color:#fca5a5}
+.pw{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pc{background:var(--s2);border:1px solid var(--bdr);border-radius:8px;padding:11px}
+.pp{font-size:14px;font-weight:900;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;letter-spacing:.03em}
+.pcnt{font-size:10px;color:var(--muted);font-weight:400}
+.pi{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--bdr);font-size:12px}
+.pi:last-child{border:none}
+.rt{font-size:9px;padding:2px 5px;border-radius:3px;font-weight:700;flex-shrink:0}
+.rt1{background:#E50914;color:#fff}.rt2{background:#1e3a5f;color:#7dd3fc}.rt3{background:#064e3b;color:#6ee7b7}
+.rt4{background:#451a03;color:#fcd34d}.rt5{background:#4c0519;color:#fda4af}
+.btn{padding:11px 16px;border-radius:6px;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.04em;transition:.12s}
+.btn-g{background:var(--nf);color:#fff}.btn-g:hover{background:var(--nf2)}.btn-g:disabled{opacity:.4;cursor:not-allowed}
+.btn-o{background:var(--s2);color:#fff;border:1px solid var(--bdr2)}.btn-o:hover{border-color:#fff}
+.btn-r{background:#3a0000;color:#fca5a5;border:1px solid rgba(229,9,20,.4)}
+.btn-big{padding:15px;font-size:15px;border-radius:8px}
+.bblock{width:100%;margin-top:8px}
+.sl{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin:14px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--bdr)}
+.alrt{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:10px 13px;font-size:12px;line-height:1.7;margin-bottom:10px}
+.alrt-g{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.3)}
+.alrt-r{background:rgba(229,9,20,.07);border-color:rgba(229,9,20,.3)}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+.dsel{width:100%;background:var(--s3);color:#fff;border:1px solid var(--bdr2);border-radius:6px;padding:10px;font-size:13px;font-family:inherit;cursor:pointer}
+.dsel:focus{outline:none;border-color:#fff}
+.mr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bdr)}
+.mr:last-child{border:none}
+.ord-row{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--bdr);border-radius:8px;padding:10px 12px;margin-bottom:7px}
+.ord-no{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--muted);width:20px}
+.ord-nm{flex:1;font-weight:700;font-size:14px}
+.ord-btns{display:flex;gap:5px}
+.ord-mv{width:30px;height:30px;border-radius:6px;border:1px solid var(--bdr2);background:var(--s3);color:#fff;cursor:pointer;font-size:14px}
+.ord-mv:disabled{opacity:.3;cursor:default}
+.hc{background:var(--s1);border:1px solid var(--bdr);border-radius:9px;margin-bottom:9px;overflow:hidden}
+.hc-head{display:flex;align-items:center;gap:8px;padding:11px 13px;cursor:pointer}
+.hc-rank{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--muted);min-width:22px;text-align:center}
+.hc-nm{font-size:14px;font-weight:700;color:#fff}
+.hc-meta{margin-left:auto;font-size:10px;color:var(--muted);text-align:right;line-height:1.5;flex-shrink:0}
+.hc-bars{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:0 13px 10px;background:var(--s3)}
+.hc-bar{height:100%}
+.hc-body{display:none;padding:0 13px 12px;border-top:1px solid var(--bdr);margin-top:2px;padding-top:10px}
+.hc.open .hc-body{display:block}
+.hc-trend{font-size:11px;color:#cbd5e1;margin-bottom:9px;line-height:1.6}
+.hc-yrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:5px}
+.hc-yr{background:var(--s2);border:1px solid var(--bdr);border-radius:5px;padding:5px 6px;font-size:10px;text-align:center}
+.hc-yr .yy{color:var(--muted);font-size:9px}
+.hc-yr .yw{font-weight:700;margin-top:1px}
+.cbars{display:flex;gap:4px;flex-wrap:wrap;font-size:10px;margin-top:7px}
+.cb{display:inline-flex;align-items:center;gap:3px}
+.cb .dotc{width:9px;height:9px;border-radius:2px}
+.searchbox{width:100%;background:var(--s3);color:#fff;border:1px solid var(--bdr2);border-radius:7px;padding:10px 12px;font-size:13px;font-family:inherit;margin-bottom:11px}
+.searchbox:focus{outline:none;border-color:#fff}
+.hint-mini{font-size:9px;color:var(--mute2);margin-top:2px;line-height:1.4}
+.rkbox{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.rkcell{background:var(--s2);border:1px solid var(--bdr);border-radius:6px;padding:7px 9px;font-size:11px;line-height:1.6}
+.rkcell b{color:#fff}
+/* AMIDA MODAL */
+#amida-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:500;align-items:center;justify-content:center;padding:16px}
+#amida-overlay.show{display:flex}
+.amida-box{background:var(--s1);border:2px solid var(--nf);border-radius:12px;padding:26px 20px;max-width:340px;width:100%;text-align:center}
+.amida-ttl{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.15em;color:#fff;margin-bottom:4px}
+.amida-school{font-size:16px;font-weight:900;color:#fff;margin-bottom:18px}
+.amida-cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.amida-card{width:72px;height:72px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid rgba(255,255,255,.15);transition:all .2s}
+.amida-card.spin{animation:spin .12s ease-in-out infinite alternate}
+.amida-card.win{transform:scale(1.25)!important;border-color:var(--nf)!important;box-shadow:0 0 28px rgba(229,9,20,.7);animation:none}
+.amida-card.lose{transform:scale(.85)!important;opacity:.3;animation:none}
+@keyframes spin{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.08) rotate(3deg)}}
+.amida-result{font-size:18px;font-weight:900;margin:4px 0 16px;min-height:28px;color:#fff}
+.amida-note{font-size:11px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+/* ===== PHASE2: 結果入力 ===== */
+.subtabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
+.subtab{flex-shrink:0;padding:8px 13px;border-radius:20px;border:1px solid var(--bdr2);background:var(--s2);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:.12s}
+.subtab.on{background:var(--nf);color:#fff;border-color:var(--nf)}
+.subtab:hover:not(.on){border-color:#fff;color:#fff}
+.cpsel{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.cpchip{flex:1 1 auto;min-width:0;padding:7px 4px;border-radius:7px;border:1px solid var(--bdr2);background:var(--s2);color:var(--muted);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center;transition:.12s;position:relative}
+.cpchip.on{background:var(--s3);color:#fff;border-color:var(--nf)}
+.cpchip.filled::after{content:'●';position:absolute;top:2px;right:4px;font-size:6px;color:#22c55e}
+.cpchip.final{border-color:var(--gold)}
+.ordgrid{display:flex;flex-direction:column;gap:5px}
+.ordrow{display:flex;align-items:center;gap:9px;background:var(--s2);border:1px solid var(--bdr);border-radius:7px;padding:7px 10px}
+.ordrow.me{border-color:var(--nf2)}
+.ordrow .onm{flex:1;font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ordrow .onm .obadge{font-size:8px;padding:1px 4px;border-radius:3px;margin-left:4px;font-weight:700}
+.ordinp{width:52px;flex-shrink:0;background:var(--s3);color:#fff;border:1px solid var(--bdr2);border-radius:6px;padding:7px 4px;font-size:15px;font-family:inherit;text-align:center;font-weight:700}
+.ordinp:focus{outline:none;border-color:var(--nf)}
+.ordinp.dup{border-color:var(--nf2);background:rgba(229,9,20,.15)}
+.ownerbadge{font-size:9px;padding:2px 6px;border-radius:4px;font-weight:700;flex-shrink:0}
+.flagrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--s2);border:1px solid var(--bdr);border-radius:7px;margin-bottom:5px;cursor:pointer;font-size:12px}
+.flagrow.on{border-color:#22c55e;background:rgba(34,197,94,.08)}
+.flagrow .fk{width:18px;height:18px;border-radius:4px;border:2px solid var(--bdr2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px}
+.flagrow.on .fk{background:#22c55e;border-color:#22c55e;color:#fff}
+.evbox{background:var(--s2);border:1px solid var(--bdr);border-radius:8px;padding:12px;margin-bottom:10px}
+.evinp{width:100%;background:var(--s3);color:#fff;border:1px solid var(--bdr2);border-radius:6px;padding:8px 10px;font-size:12px;font-family:inherit;margin-bottom:5px}
+.evinp:focus{outline:none;border-color:var(--nf)}
+.saveflash{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#22c55e;color:#fff;padding:9px 18px;border-radius:20px;font-size:12px;font-weight:700;z-index:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.saveflash.show{opacity:1}
+/* ===== PHASE2: 順位表 ===== */
+.rankrow{display:flex;align-items:center;gap:11px;background:var(--s1);border:1px solid var(--bdr);border-radius:9px;padding:13px;margin-bottom:8px}
+.rankrow .rno{font-family:'Bebas Neue',sans-serif;font-size:28px;width:30px;text-align:center;flex-shrink:0}
+.rankrow .rinfo{flex:1;min-width:0}
+.rankrow .rnm{font-size:15px;font-weight:900}
+.rankrow .rsub{font-size:10px;color:var(--muted);margin-top:2px}
+.rankrow .rpts{font-family:'Bebas Neue',sans-serif;font-size:30px;flex-shrink:0;letter-spacing:.03em}
+.rankrow .rpts small{font-size:11px;color:var(--muted);font-family:'Noto Sans JP';margin-left:2px}
+.rankrow.gold{border-color:var(--gold);box-shadow:0 0 20px rgba(246,201,69,.12)}
+.chartwrap{background:var(--s1);border:1px solid var(--bdr);border-radius:9px;padding:14px 10px 10px;margin-bottom:10px;overflow-x:auto}
+.chartlegend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:11px}
+.chartlegend .cl{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.chartlegend .cl .ln{width:16px;height:3px;border-radius:2px}
+.bonuscard{background:var(--s1);border:1px solid var(--bdr);border-radius:9px;margin-bottom:9px;overflow:hidden}
+.bonushead{display:flex;align-items:center;gap:8px;padding:11px 13px;background:var(--s2)}
+.bonushead .bttl{font-size:13px;font-weight:700;flex:1}
+.bonushead .bdesc{font-size:9px;color:var(--muted)}
+.bonusrow{display:flex;align-items:center;gap:8px;padding:8px 13px;border-top:1px solid var(--bdr);font-size:12px}
+.bonusrow .bu{flex:1}
+.bonusrow .bp{font-weight:900;font-family:'Bebas Neue';font-size:17px}
+.bp.pos{color:#6ee7b7}.bp.neg{color:#fca5a5}
+.breaktbl{width:100%;border-collapse:collapse;font-size:11px}
+.breaktbl th,.breaktbl td{padding:6px 5px;text-align:center;border-bottom:1px solid var(--bdr)}
+.breaktbl th{color:var(--muted);font-weight:700;font-size:9px}
+.breaktbl td.lab{text-align:left;color:#cbd5e1}
+.breaktbl td.tot{font-weight:900;font-family:'Bebas Neue';font-size:15px}
+.menucard{display:flex;align-items:center;gap:13px;background:var(--s1);border:1px solid var(--bdr);border-radius:10px;padding:16px;margin-bottom:10px;cursor:pointer;transition:.12s;width:100%;text-align:left;color:#fff;font-family:inherit}
+.menucard:hover{border-color:#fff;transform:translateY(-1px)}
+.menucard .mi{width:40px;height:40px;border-radius:9px;background:var(--s3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.menucard .mi svg{width:21px;height:21px;stroke:var(--nf);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menucard .mt{font-size:14px;font-weight:700}
+.menucard .md{font-size:10px;color:var(--muted);margin-top:2px}
+.menucard .mar{margin-left:auto;color:var(--muted);font-size:18px}
+.backbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.backbtn{background:var(--s2);border:1px solid var(--bdr2);border-radius:6px;padding:7px 12px;color:#fff;font-size:12px;cursor:pointer;font-family:inherit}
+.backbtn:hover{border-color:#fff}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div style="display:flex;flex-direction:column;gap:2px">
+    <div class="hdr-t">HAKONE EKIDEN DRAFT <span style="color:var(--nf)">2027</span></div>
+    <div class="hdr-s"><span class="dot"></span>第103回 箱根駅伝 &nbsp;·&nbsp; 4-PLAYER LIVE DRAFT</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <button class="sync-btn" onclick="location.reload()" style="font-size:13px;padding:6px 12px;border-radius:6px">↻</button>
+    <div style="display:flex;align-items:center;gap:6px;background:rgba(229,9,20,.15);border:1px solid rgba(229,9,20,.4);border-radius:4px;padding:4px 10px">
+      <span class="dot" style="background:var(--nf)"></span>
+      <span style="font-size:10px;font-weight:700;color:var(--nf);letter-spacing:.1em">LIVE</span>
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <button class="nb on" data-pg="draft" onclick="gp('draft',this)"><span class="ni"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg></span>ドラフト</button>
+  <button class="nb" data-pg="picks" onclick="gp('picks',this)"><span class="ni"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>指名一覧</button>
+  <button class="nb" data-pg="input" onclick="gp('input',this)"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>結果入力</button>
+  <button class="nb" data-pg="rank" onclick="gp('rank',this)"><span class="ni"><svg viewBox="0 0 24 24"><path d="M3 20V10M9 20V4M15 20v-7M21 20V8"/></svg></span>順位表</button>
+  <button class="nb" data-pg="menu" onclick="gp('menu',this)"><span class="ni"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>メニュー</button>
+</div>
+<div class="main">
+  <div class="pg on" id="pg-draft"></div>
+  <div class="pg" id="pg-picks"></div>
+  <div class="pg" id="pg-input"></div>
+  <div class="pg" id="pg-rank"></div>
+  <div class="pg" id="pg-menu"></div>
+  <div class="pg" id="pg-hist"></div>
+  <div class="pg" id="pg-cfg"></div>
+</div>
+
+<div id="saveflash" class="saveflash">✓ 保存しました</div>
+<div id="amida-overlay">
+  <div class="amida-box">
+    <div class="amida-ttl">🎲 あみだくじ</div>
+    <div class="amida-school" id="amida-school-name"></div>
+    <div class="amida-cards" id="amida-cards"></div>
+    <div class="amida-result" id="amida-result"></div>
+    <div class="amida-note" id="amida-note"></div>
+    <button class="btn btn-g bblock" id="amida-btn" onclick="startAmida()">くじを引く！</button>
+    <button class="btn btn-o bblock" id="amida-confirm" style="display:none" onclick="confirmAmida()">✅ この結果で確定</button>
+  </div>
+</div>
+
+<script>
+// ==============================
+// CONSTANTS
+// ==============================
+const PL=[
+  {name:'太田',c:'c1',bg:'bg1',bc:'bcrd1',col:'#3ecf8e'},
+  {name:'新井',c:'c2',bg:'bg2',bc:'bcrd2',col:'#b06fe0'},
+  {name:'若林',c:'c3',bg:'bg3',bc:'bcrd3',col:'#4a90e2'},
+  {name:'本川',c:'c4',bg:'bg4',bc:'bcrd4',col:'#E50914'},
+];
+const plr=n=>PL.find(p=>p.name===n);
+const RANKS=['ドラフト1位','ドラフト2位','ドラフト3位','ドラフト4位','ドラフト5位'];
+// 2027出場20校（sr=通し順位: シード10=2026成績 / 予選会10）。母校: 中央=本川, 専修=新井, 大東文化=若林, (一橋=太田/不出場)
+const UNIV=[
+  {n:'青山学院大学',sr:1, seed:true, note:'2026総合1位'},
+  {n:'國學院大学',  sr:2, seed:true, note:'2026総合2位'},
+  {n:'順天堂大学',  sr:3, seed:true, note:'2026総合3位'},
+  {n:'早稲田大学',  sr:4, seed:true, note:'2026総合4位'},
+  {n:'中央大学',    sr:5, seed:true, note:'2026総合5位', boko:'本川'},
+  {n:'駒澤大学',    sr:6, seed:true, note:'2026総合6位'},
+  {n:'城西大学',    sr:7, seed:true, note:'2026総合7位'},
+  {n:'創価大学',    sr:8, seed:true, note:'2026総合8位'},
+  {n:'帝京大学',    sr:9, seed:true, note:'2026総合9位'},
+  {n:'日本大学',    sr:10,seed:true, note:'2026総合10位'},
+  {n:'東洋大学',    sr:11,seed:false,note:'予選会1位'},
+  {n:'中央学院大学',sr:12,seed:false,note:'予選会2位'},
+  {n:'東海大学',    sr:13,seed:false,note:'予選会3位'},
+  {n:'専修大学',    sr:14,seed:false,note:'予選会4位', boko:'新井'},
+  {n:'東京農業大学',sr:15,seed:false,note:'予選会5位'},
+  {n:'山梨学院大学',sr:16,seed:false,note:'予選会6位'},
+  {n:'大東文化大学',sr:17,seed:false,note:'予選会7位', boko:'若林'},
+  {n:'神奈川大学',  sr:18,seed:false,note:'予選会8位'},
+  {n:'日本体育大学',sr:19,seed:false,note:'予選会9位'},
+  {n:'法政大学',    sr:20,seed:false,note:'予選会10位'},
+];
+const UMAP={}; UNIV.forEach(u=>UMAP[u.n]=u);
+// 学校のドラフト順位ランク(0-4): 2026総合1-4=0(D1),5-8=1(D2),9-10+予選1-2=2(D3),予選3-6=3(D4),予選7-10=4(D5)
+const rankOf=s=>{const u=UMAP[s];return u?Math.floor((u.sr-1)/4):-1;};
+const rankSchools=ri=>UNIV.filter(u=>rankOf(u.n)===ri);
+// 母校（デフォルト指名）。出場校のみ適用。母校はその学校のランクの巡で自動指名される
+const BOKO={本川:'中央大学',新井:'専修大学',若林:'大東文化大学',太田:'一橋大学'};
+const BOKO_ASSIGNED={}; Object.entries(BOKO).forEach(([pl,sc])=>{if(UMAP[sc])BOKO_ASSIGNED[sc]=pl;});
+function bokoOwnerOfRank(ri){for(const [sc,pl] of Object.entries(BOKO_ASSIGNED)){if(rankOf(sc)===ri)return pl;}return null;}
+function bokoOfPlayer(p){for(const [sc,pl] of Object.entries(BOKO_ASSIGNED)){if(pl===p)return sc;}return null;}
+function bokoPk(){const pk={};Object.entries(BOKO_ASSIGNED).forEach(([sc,pl])=>{pk[sc]={pl,ri:rankOf(sc),boko:true};});return pk;}
+// 18年指名履歴DB
+const HIST={"青山学院大学":{"y":{"2026":"若林:1","2025":"太田:1","2024":"新井:1","2023":"太田:1","2022":"本川:1","2021":"本川:1","2020":"若林:1","2019":"指名されず:0","2018":"若林:1","2017":"太田:1","2015":"太田:1","2014":"本川:2","2013":"新井:2","2012":"太田:2","2011":"橋爪:3","2010":"若林:4"},"c":{"新井":2,"若林":4,"本川":3,"太田":5,"橋爪":1},"t":"太田が多いが、特に最近はあみだ次第","a":1.44,"n":16},"駒澤大学":{"y":{"2026":"太田:1","2025":"新井:1","2024":"太田:1","2023":"若林:1","2022":"太田:1","2021":"新井:1","2020":"太田:1","2019":"若林:1","2018":"若林:2","2017":"本川:1","2015":"若林:1","2013":"新井:1","2012":"太田:1","2011":"本川:1","2010":"本川:1","2009":"若林:1"},"c":{"新井":3,"若林":5,"本川":3,"太田":5,"橋爪":0},"t":"若林・太田が多いが、あみだ次第","a":1.06,"n":16},"國學院大学":{"y":{"2026":"本川:1","2025":"若林:1","2024":"若林:1","2023":"新井:1","2022":"若林:3","2021":"若林:3","2020":"本川:2","2019":"本川:3","2018":"新井:5","2017":"太田:4","2015":"太田:4","2014":"本川:4","2013":"新井:5","2012":"新井:5","2011":"若林:4"},"c":{"新井":4,"若林":5,"本川":4,"太田":2,"橋爪":0},"t":"目立った傾向無し","a":3.07,"n":15},"早稲田大学":{"y":{"2026":"新井:2","2025":"若林:2","2024":"新井:2","2023":"太田:3","2022":"若林:1","2021":"太田:2","2020":"若林:3","2019":"新井:2","2018":"本川:2","2017":"新井:1","2015":"太田:2","2014":"新井:1","2013":"若林:2","2012":"新井:1","2011":"新井:1","2010":"太田:1","2009":"新井:1"},"c":{"新井":8,"若林":4,"本川":1,"太田":4,"橋爪":0},"t":"新井が多い。本川は少ない。","a":1.71,"n":17},"中央大学":{"y":{"2026":"本川:2","2025":"本川:4","2024":"本川:1","2023":"本川:2","2022":"本川:3","2021":"本川:3","2020":"本川:5","2019":"本川:5","2018":"本川:4","2015":"本川:5","2014":"本川:5","2013":"本川:2","2012":"本川:2","2011":"本川:2","2010":"本川:2","2009":"本川:1"},"c":{"新井":0,"若林":0,"本川":16,"太田":0,"橋爪":0},"t":"（本川の母校）","a":3.0,"n":16},"城西大学":{"y":{"2026":"若林:3","2025":"本川:2","2024":"太田:2","2023":"太田:4","2021":"太田:4","2019":"太田:4","2018":"新井:4","2015":"新井:5","2014":"太田:4","2013":"若林:3","2012":"太田:4","2011":"太田:2","2010":"本川:3","2009":"本川:2"},"c":{"新井":2,"若林":2,"本川":3,"太田":7,"橋爪":0},"t":"太田が多いが近年は選んでいない","a":3.29,"n":14},"創価大学":{"y":{"2026":"若林:2","2025":"本川:1","2024":"本川:2","2023":"太田:2","2022":"太田:3","2021":"太田:3","2020":"太田:5","2017":"本川:4","2015":"太田:5"},"c":{"新井":0,"若林":1,"本川":3,"太田":5,"橋爪":0},"t":"太田が多いが近年は選んでいない","a":3.0,"n":9},"東京国際大学":{"y":{"2026":"新井:4","2025":"若林:4","2023":"若林:2","2022":"太田:2","2021":"若林:4","2020":"若林:2","2018":"太田:5"},"c":{"新井":1,"若林":4,"本川":0,"太田":2,"橋爪":0},"t":"若林が多め","a":3.29,"n":7},"東洋大学":{"y":{"2026":"本川:3","2025":"新井:2","2024":"新井:3","2023":"新井:2","2022":"新井:1","2021":"本川:2","2020":"新井:1","2019":"本川:1","2018":"本川:1","2017":"新井:2","2015":"若林:2","2014":"本川:1","2013":"本川:1","2012":"若林:1","2011":"橋爪:1","2010":"若林:1","2009":"橋爪:3"},"c":{"新井":6,"若林":3,"本川":6,"太田":0,"橋爪":2},"t":"新井・本川で二分。太田は皆無","a":1.65,"n":17},"帝京大学":{"y":{"2026":"太田:2","2025":"新井:4","2024":"太田:3","2023":"新井:3","2022":"新井:2","2021":"新井:2","2020":"新井:2","2019":"太田:1","2018":"新井:3","2017":"新井:3","2015":"若林:4","2014":"太田:3","2013":"太田:3","2012":"本川:4","2011":"新井:3","2010":"橋爪:4","2009":"橋爪:4"},"c":{"新井":8,"若林":1,"本川":1,"太田":5,"橋爪":2},"t":"新井が多い。次点で太田","a":2.94,"n":17},"中央学院大学":{"y":{"2026":"本川:4","2025":"太田:5","2024":"若林:5","2022":"新井:4","2020":"太田:4","2019":"新井:3","2018":"太田:3","2017":"本川:3","2015":"新井:4","2014":"新井:4","2013":"若林:5","2012":"若林:5","2011":"本川:3","2010":"新井:2","2009":"橋爪:1"},"c":{"新井":5,"若林":3,"本川":3,"太田":3,"橋爪":1},"t":"傾向なし","a":3.67,"n":15},"順天堂大学":{"y":{"2026":"新井:1","2025":"太田:3","2024":"本川:3","2023":"本川:1","2022":"本川:2","2021":"若林:2","2020":"太田:2","2019":"若林:3","2018":"太田:2","2017":"太田:3","2015":"新井:3","2014":"新井:2","2013":"太田:2","2012":"本川:5","2009":"新井:4"},"c":{"新井":4,"若林":2,"本川":4,"太田":5,"橋爪":0},"t":"傾向なし","a":2.53,"n":15},"山梨学院大学":{"y":{"2026":"若林:4","2025":"若林:5","2024":"新井:5","2023":"若林:5","2022":"若林:5","2021":"太田:5","2019":"若林:4","2018":"本川:3","2017":"太田:2","2015":"本川:2","2014":"太田:2","2013":"新井:3","2012":"若林:3","2011":"若林:1","2010":"橋爪:1","2009":"橋爪:2"},"c":{"新井":2,"若林":7,"本川":2,"太田":3,"橋爪":2},"t":"若林が多い。","a":3.25,"n":16},"日本大学":{"y":{"2026":"本川:5","2025":"本川:5","2024":"新井:4","2020":"新井:3","2019":"新井:4","2017":"本川:5","2015":"新井:2","2014":"本川:3","2013":"本川:4","2011":"若林:3","2010":"新井:1","2009":"太田:1"},"c":{"新井":5,"若林":1,"本川":5,"太田":1,"橋爪":0},"t":"新井・本川で二分。","a":3.33,"n":12},"東海大学":{"y":{"2026":"太田:3","2024":"本川:5","2023":"若林:4","2022":"新井:3","2021":"太田:1","2020":"本川:1","2019":"新井:1","2018":"新井:1","2017":"若林:1","2015":"太田:3","2014":"若林:2","2012":"本川:1","2011":"太田:1","2010":"新井:3","2009":"本川:3"},"c":{"新井":4,"若林":3,"本川":4,"太田":4,"橋爪":0},"t":"まんべんなく傾向なし","a":2.2,"n":15},"東京農業大学":{"y":{"2026":"太田:5","2024":"太田:5","2014":"若林:3","2013":"太田:5","2012":"若林:4","2011":"新井:2","2010":"太田:3","2009":"若林:3"},"c":{"新井":1,"若林":3,"本川":0,"太田":4,"橋爪":0},"t":"太田が多め","a":3.75,"n":8},"神奈川大学":{"y":{"2026":"新井:5","2025":"新井:5","2022":"太田:5","2021":"新井:3","2020":"新井:4","2019":"本川:4","2018":"太田:1","2017":"新井:4","2015":"本川:3","2014":"太田:5","2013":"太田:4","2012":"新井:4","2011":"太田:4","2009":"太田:3"},"c":{"新井":6,"若林":0,"本川":2,"太田":6,"橋爪":0},"t":"新井・太田で二分。若林は皆無","a":3.86,"n":14},"大東文化大学":{"y":{"2026":"若林:5","2025":"若林:3","2024":"若林:3","2023":"若林:3","2019":"若林:5","2018":"若林:3","2017":"若林:3","2015":"若林:3","2014":"若林:5","2013":"若林:4","2010":"若林:2","2009":"若林:4"},"c":{"新井":0,"若林":12,"本川":0,"太田":0,"橋爪":0},"t":"（若林の母校）","a":3.58,"n":12},"日本体育大学":{"y":{"2026":"新井:3","2025":"太田:4","2024":"若林:4","2023":"新井:4","2022":"本川:4","2021":"新井:4","2020":"本川:3","2019":"若林:2","2018":"新井:2","2017":"若林:2","2015":"新井:1","2014":"若林:1","2013":"太田:1","2012":"新井:2","2011":"橋爪:2","2010":"太田:2","2009":"太田:2"},"c":{"新井":6,"若林":4,"本川":2,"太田":4,"橋爪":1},"t":"まんべんないが新井がやや多め","a":2.53,"n":17},"立教大学":{"y":{"2026":"太田:4","2025":"本川:3","2024":"本川:4","2023":"本川:5"},"c":{"新井":0,"若林":0,"本川":3,"太田":1,"橋爪":0},"t":"本川が初回から3年連続","a":4.0,"n":4},"法政大学":{"y":{"2025":"太田:2","2024":"太田:4","2023":"本川:4","2022":"若林:4","2021":"本川:5","2020":"太田:3","2019":"太田:2","2018":"若林:4","2017":"若林:4","2014":"新井:3","2013":"本川:5","2010":"本川:4"},"c":{"新井":1,"若林":3,"本川":4,"太田":4,"橋爪":0},"t":"まんべんないが新井がやや少なめ","a":3.67,"n":12},"専修大学":{"y":{"2025":"新井:3","2023":"新井:5","2022":"新井:5","2021":"新井:5","2014":"新井:5","2011":"新井:4","2010":"新井:4","2009":"新井:3"},"c":{"新井":8,"若林":0,"本川":0,"太田":0,"橋爪":0},"t":"（新井の母校）","a":4.25,"n":8},"明治大学":{"y":{"2024":"若林:2","2023":"本川:3","2022":"若林:2","2021":"若林:1","2020":"本川:4","2019":"本川:2","2017":"本川:2","2015":"本川:1","2014":"太田:1","2013":"若林:1","2012":"若林:2","2011":"太田:3","2010":"橋爪:2","2009":"太田:4"},"c":{"新井":0,"若林":5,"本川":5,"太田":3,"橋爪":1},"t":"まんべんないが新井はなし","a":2.14,"n":14},"国士舘大学":{"y":{"2023":"太田:5","2022":"本川:5","2021":"若林:5","2020":"新井:5","2019":"太田:5","2018":"若林:5","2017":"太田:5","2012":"太田:5"},"c":{"新井":1,"若林":2,"本川":1,"太田":4,"橋爪":0},"t":"太田が多め。5巡目まで必ず残る","a":5.0,"n":8},"駿河台大学":{"y":{"2022":"太田:4"},"c":{"新井":0,"若林":0,"本川":0,"太田":1,"橋爪":0},"t":"傾向なし","a":4.0,"n":1},"拓殖大学":{"y":{"2021":"本川:4","2020":"若林:4","2019":"太田:3","2018":"太田:4","2017":"若林:5","2015":"若林:5","2014":"若林:4","2012":"太田:3","2011":"若林:2","2009":"本川:4"},"c":{"新井":0,"若林":5,"本川":2,"太田":3,"橋爪":0},"t":"若林が多め。新井はなし","a":3.8,"n":10},"筑波大学":{"y":{"2020":"若林:5"},"c":{"新井":0,"若林":1,"本川":0,"太田":0,"橋爪":0},"t":"傾向なし","a":5.0,"n":1},"上武大学":{"y":{"2019":"新井:5","2018":"本川:5","2017":"新井:5","2015":"本川:4","2013":"本川:3","2012":"新井:3","2011":"橋爪:4","2010":"橋爪:3","2009":"新井:2"},"c":{"新井":4,"若林":0,"本川":3,"太田":0,"橋爪":2},"t":"若林・太田は無し","a":3.78,"n":9},"亜細亜大学":{"y":{"2010":"太田:4","2009":"若林:2"},"c":{"新井":0,"若林":1,"本川":0,"太田":1,"橋爪":0},"t":"傾向なし","a":3.0,"n":2},"関東学連選抜":{"y":{"2013":"新井:4","2012":"本川:3","2011":"本川:4","2010":"若林:3"},"c":{"新井":1,"若林":1,"本川":2,"太田":0,"橋爪":0},"t":"傾向なし","a":3.5,"n":4}};
+
+// ==============================
+// PHASE2: 採点データ定義
+// ==============================
+// チェックポイント（各=通過総合順位。L=21-順位=基本点。Excelの各区シートと一致）
+const CP=[
+  {k:'c1', n:'往路 鶴見',  leg:'out', ku:1,  lbl:'1区', need:true},
+  {k:'c2', n:'往路 戸塚',  leg:'out', ku:2,  lbl:'2区'},
+  {k:'c3', n:'往路 平塚',  leg:'out', ku:3,  lbl:'3区'},
+  {k:'c4', n:'往路 小田原',leg:'out', ku:4,  lbl:'4区', need:true},
+  {k:'c5', n:'往路ゴール 芦ノ湖', leg:'out', ku:5, lbl:'往路', need:true},
+  {k:'c6', n:'復路 小田原',leg:'in',  ku:6,  lbl:'6区', need:true, relay:true},
+  {k:'c7', n:'復路 平塚',  leg:'in',  ku:7,  lbl:'7区', relay:true},
+  {k:'c8', n:'復路 戸塚',  leg:'in',  ku:8,  lbl:'8区', relay:true},
+  {k:'c9', n:'復路 鶴見',  leg:'in',  ku:9,  lbl:'9区', need:true, relay:true},
+  {k:'c10',n:'フィニッシュ 大手町', leg:'in', ku:10, lbl:'総合', need:true, final:true},
+];
+const CPMAP={}; CP.forEach(c=>CPMAP[c.k]=c);
+const INCP=CP.filter(c=>c.leg==='in');      // 復路CP
+const RELAYCP=CP.filter(c=>c.relay);         // 復路中継所（繰り上げ対象: 小田原/平塚/戸塚/鶴見）
+// 大人EV：過去の実際の出演者（第90回=2014〜）。一次情報: サッポロビール大人エレベーター
+const EV_GUESTS={'2016':'黒田博樹','2017':'所ジョージ','2018':'坂本龍一','2019':'田中将大','2020':'三谷幸喜','2021':'内田也哉子','2022':'宮本浩次','2023':'反田恭平','2024':'奥田民生'};
+// 過去予想DB（Excel「10区=総合成績」下段より取り込み・一部）。各人が過去に予想した人物→その人物が出演したら5点×回数
+// ※Excelに記載のある年のみ。完全ではないためメニュー内で編集・追記可
+const EV_PAST={
+  '新井':['山本由伸','中山美穂','マツコ・デラックス','小平奈緒','羽生結弦','長谷川博己','古舘伊知郎','木梨憲武','渋野日向子','瀬戸大也','阿部寛','中村勘九郎'],
+  '若林':['有吉弘行','河村勇輝','大迫傑','高梨沙羅','松尾諭','北島康介','松たか子','桑田佳祐','高橋尚子','武豊','松坂大輔','千原ジュニア'],
+  '本川':['成田悠輔','北口榛花','MEGUMI','高木美帆','高橋克典','ディーンフジオカ','林修','賀来賢人','笹野高史','松坂大輔','本橋麻里','田中圭'],
+  '太田':['木村拓哉','高田延彦','山田隆夫','笑福亭鶴瓶','宮崎駿','イチロー','武豊','テリー伊藤','王貞治','新海誠','三遊亭円楽','草野仁'],
+};
+
+// ==============================
+// STATE
+// ==============================
+// ST.ri : 巡index 0=ドラフト1位(入札) 1..4=2〜5位(ウェーバー) 5=完了
+// ST.wi : ウェーバー内の順番index(ri>=1)
+// ST.dorder : ウェーバー基準順（夏下位から）
+// ST.snake : ウェーバーをスネークにするか（既定false=固定順）
+// 入札(ri0): ST.sd{pl:school} 非公開入札 / ST.ss{pl:true}提出 / ST.so開票
+//   ST.snr[外れた人] 再指名キュー / ST.snrd,ST.snrs,ST.snro 再指名 / ST.amidaResults{school:winner}
+// ST.pk {school:{pl,ri,boko}} 確定指名（母校は初期から自動指名済み）
+const DEF_ORDER=['新井','本川','太田','若林']; // 2026夏 最終順位の下位→上位（若林840>太田580>本川490>新井310）
+// res: 結果入力（全員共同編集・Firebase同期）
+//  ord{cpKey:{univ:順位}} 各CP通過総合順位 / ku17{ku:univ} 復路区間17位 / gaku 1区で学生連合より速かったチーム数
+//  issei{univ:1} 復路一斉スタート組 / kuri{cpKey:{univ:1}} 繰り上げ中継所ごと
+//  cm{e1:{univ:1},e2:{univ:1}} CM明け2回 / waka 若林現地映った / ev{guest, preds{player:[5]}}
+const EMPTY_RES=()=>({ord:{},ku17:{},gaku:null,issei:{},kuri:{},cm:{e1:{},e2:{}},waka:false,ev:{guest:'',preds:{}}});
+const EMPTY_ST=()=>({ri:0,wi:0,dorder:DEF_ORDER.slice(),snake:true,sd:{},ss:{},so:false,snr:[],snrd:{},snrs:{},snro:false,amidaResults:{},pk:bokoPk(),res:EMPTY_RES()});
+let ST=EMPTY_ST();
+let localPlayer=null;
+const LPKEY='hakone2027_me';
+const BKEY='hakone2027_pk_backup';
+
+// ==============================
+// STORAGE
+// ==============================
+function _saveBk(){try{if(ST.pk&&Object.keys(ST.pk).length>0)localStorage.setItem(BKEY,JSON.stringify(ST.pk));}catch(e){}}
+function _loadBk(){try{const s=localStorage.getItem(BKEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+async function pushFull(){try{_saveBk();await window._fbSet(ST);}catch(e){console.error('fb set',e);}}
+async function patch(o){try{await window._fbUpdate(o);}catch(e){console.error('fb update',e);}}
+function _bokoCount(pk){return Object.values(pk||{}).filter(v=>v&&v.boko).length;}
+function mergeData(d){
+  if(d==null){ const bk=_loadBk(); if(bk&&Object.keys(bk).length>0)ST=Object.assign(EMPTY_ST(),{pk:bk}); return; }
+  const inc=d||{};
+  const incReal=inc.pk?Object.keys(inc.pk).length-_bokoCount(inc.pk):0; // 母校を除いた実指名数
+  const locReal=ST.pk?Object.keys(ST.pk).length-_bokoCount(ST.pk):0;
+  if(incReal===0&&locReal>0){ ST=Object.assign(EMPTY_ST(),inc,{pk:ST.pk}); }
+  else{ ST=Object.assign(EMPTY_ST(),inc); }
+  if(!ST.dorder||ST.dorder.length!==4)ST.dorder=DEF_ORDER.slice();
+  ['sd','ss','snrd','snrs','amidaResults','pk'].forEach(k=>{if(!ST[k])ST[k]=(k==='pk'?bokoPk():{});});
+  if(!ST.snr)ST.snr=[];
+  // res（結果入力）の正規化
+  if(!ST.res)ST.res=EMPTY_RES();
+  const r=ST.res;
+  ['ord','ku17','issei','kuri'].forEach(k=>{if(!r[k]||typeof r[k]!=='object')r[k]={};});
+  if(!r.cm||typeof r.cm!=='object')r.cm={e1:{},e2:{}};
+  if(!r.cm.e1)r.cm.e1={}; if(!r.cm.e2)r.cm.e2={};
+  if(!r.ev||typeof r.ev!=='object')r.ev={guest:'',preds:{}};
+  if(typeof r.ev.guest!=='string')r.ev.guest='';
+  if(!r.ev.preds||typeof r.ev.preds!=='object')r.ev.preds={};
+  if(r.gaku!==null&&r.gaku!==undefined)r.gaku=Number(r.gaku); else r.gaku=null;
+  if(typeof r.waka!=='boolean')r.waka=!!r.waka;
+  // 母校が欠けていたら補完（出場校のみ）
+  Object.entries(BOKO_ASSIGNED).forEach(([sc,pl])=>{if(!ST.pk[sc])ST.pk[sc]={pl,ri:rankOf(sc),boko:true};});
+  if(ST.pk&&Object.keys(ST.pk).length>0)_saveBk();
+}
+
+// ==============================
+// HELPERS
+// ==============================
+const rem=()=>UNIV.filter(u=>!ST.pk[u.n]);          // 残り（母校含め指名済みを除く）
+const ppk=n=>Object.entries(ST.pk).filter(([,v])=>v.pl===n).sort((a,b)=>a[1].ri-b[1].ri);
+const done=()=>ST.ri>=5;
+function waiverPlayers(ri){const b=bokoOwnerOfRank(ri);return ST.dorder.filter(p=>p!==b);}
+function waiverOrder(ri){const base=waiverPlayers(ri);return (ST.snake&&ri%2===0)?base.slice().reverse():base;}
+const curPicker=()=>waiverOrder(ST.ri)[ST.wi];
+function setLocalPlayer(n){localPlayer=n||null;try{if(localPlayer)localStorage.setItem(LPKEY,localPlayer);else localStorage.removeItem(LPKEY);}catch(e){}rAll();}
+function histMini(name){
+  const h=HIST[name]; if(!h)return '履歴なし';
+  const c=h.c||{}; let top='',tv=-1;
+  ['新井','若林','本川','太田'].forEach(p=>{if((c[p]||0)>tv){tv=c[p]||0;top=p;}});
+  return `出${h.n}回 ・ 平均${h.a!=null?h.a.toFixed(2):'-'}巡 ・ 最多${top}${tv}回`;
+}
+function schoolBadges(u){
+  return `${u.seed?'<span class="seedb seed-s">シード</span>':'<span class="seedb seed-y">予選</span>'}<span class="dcls">D${rankOf(u.n)+1}</span>${u.boko?`<span class="boko">${u.boko}母校</span>`:''}`;
+}
+// 入札ラウンドの未解決競合
+function getPendingConflicts(){
+  const grp={};
+  Object.entries(ST.sd).forEach(([pl,s])=>{ if(ST.pk[s])return; (grp[s]=grp[s]||[]).push(pl); });
+  return Object.entries(grp).filter(([,ps])=>ps.length>1).map(([s,ps])=>({school:s,players:ps}));
+}
+const hasR0=p=>Object.values(ST.pk).some(v=>v.pl===p&&v.ri===0);
+const r0done=()=>PL.every(p=>hasR0(p.name));
+// 競合していない入札(初期)を1位確定
+function commitUncontested(){
+  const ps=new Set(getPendingConflicts().map(c=>c.school));
+  PL.forEach(p=>{const s=ST.sd[p.name];if(s&&!ST.pk[s]&&!ps.has(s)&&!hasR0(p.name))ST.pk[s]={pl:p.name,ri:0};});
+}
+// 競合していない再指名を1位確定し、確定者をsnrから外す
+function commitRepick(){
+  const ps=new Set(getRepickConflicts().map(c=>c.school));
+  ST.snr.forEach(n=>{const s=ST.snrd[n];if(s&&!ST.pk[s]&&!ps.has(s)&&!hasR0(n))ST.pk[s]={pl:n,ri:0};});
+  ST.snr=ST.snr.filter(n=>!hasR0(n));
+}
+
+// ==============================
+// RENDER: DRAFT
+// ==============================
+function rDraft(){
+  const el=document.getElementById('pg-draft');
+  if(done()){el.innerHTML=rDone();return;}
+  if(ST.ri===0){
+    if(!ST.so){el.innerHTML=rBidSelect();return;}
+    if(getPendingConflicts().length>0){el.innerHTML=rReveal();return;} // 初期競合→あみだ
+    if(r0done()){el.innerHTML=rReveal();return;}                       // 全員1位確定→次へ
+    if(ST.snr.length>0){el.innerHTML=ST.snro?rRepickReveal():rRepickSelect();return;} // 外れた人の再指名
+    el.innerHTML=rReveal();return;
+  }
+  el.innerHTML=rWaiver();
+}
+
+// ---- ドラフト1位: 一斉入札（非公開選択） ----
+function rBidSelect(){
+  const allSub=PL.every(p=>ST.ss[p.name]);
+  if(!localPlayer){
+    let h=`<div class="hero"><div class="hr">ドラフト1位 — 一斉入札</div><div class="hd">あなたは誰ですか？</div><div class="hn">各自が非公開で1校に入札 → 同時開票（被り＝あみだ）</div></div><div class="pl-grid">`;
+    PL.forEach(p=>{const sub=ST.ss[p.name];h+=`<button class="pl-btn" style="color:${p.col};border-color:${p.col}44" onclick="setLocalPlayer('${p.name}')" ${sub?'disabled':''}>${p.name}<div class="pl-btn-sub">${sub?'✅ 入札済み':'▶ 入札する'}</div></button>`;});
+    h+=`</div>`+ssStatusHtml();
+    if(allSub)h+=`<button class="btn btn-g bblock btn-big" onclick="openBid()">🎯 全員入札完了！開票する</button>`;
+    return h;
+  }
+  const me=plr(localPlayer);
+  if(ST.ss[localPlayer]){
+    const sub=PL.filter(p=>ST.ss[p.name]).length;
+    let h=`<div class="hero"><div class="hr" style="font-size:22px">🔒 入札完了</div><div class="hw"><span class="${me.c}">${localPlayer}</span>さんの入札は送信済み</div><div class="hn">他のメンバーをお待ちください</div></div>`;
+    h+= allSub?`<button class="btn btn-g bblock btn-big" onclick="openBid()">🎯 全員完了！開票する →</button>`:`<div class="alrt" style="text-align:center">⏳ ${sub}/4 人が入札完了</div>`;
+    h+=ssStatusHtml()+`<button class="btn btn-o bblock" style="margin-top:10px" onclick="setLocalPlayer(null)">← 別の人が操作</button>`;
+    return h;
+  }
+  const bk=bokoOfPlayer(localPlayer);
+  const av=rem(); // 母校・指名済みを除く全校
+  let h=`<div class="hero"><div class="hr">ドラフト1位 入札</div><div class="hw"><span class="${me.c}">${localPlayer}</span>さんの入札</div><div class="hn">🔒 あなたの入札は他の人には見えません</div></div>`;
+  if(bk)h+=`<div class="alrt" style="font-size:11px">🎓 あなたの母校 <b>${bk}</b> は ${RANKS[rankOf(bk)]}（${rankOf(bk)+1}巡目）で自動指名されます。1位入札では選べません。</div>`;
+  h+=`<div style="background:var(--s2);border:1px solid var(--bdr2);border-radius:12px;padding:14px;margin-bottom:12px"><div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:700">入札する大学を選択（母校以外・全校／残り${av.length}校）</div><select id="bid-sel" class="dsel"><option value="">-- 大学を選択 --</option>`;
+  av.forEach(u=>{const h2=HIST[u.n];const avg=h2&&h2.a!=null?` 平均${h2.a.toFixed(1)}巡`:'';h+=`<option value="${u.n}">${u.n}（${u.note} / D${rankOf(u.n)+1}${avg}）</option>`;});
+  h+=`</select></div><button class="btn btn-g bblock btn-big" onclick="submitBid()">🔒 入札を確定（非公開で送信）</button>`;
+  h+=`<div class="sl" style="margin-top:14px">入札状況</div>${ssStatusHtml()}<button class="btn btn-o bblock" style="margin-top:10px" onclick="setLocalPlayer(null)">← 別の人が操作</button>`;
+  return h;
+}
+function ssStatusHtml(){
+  return `<div class="ss-grid">`+PL.map(p=>{const sub=ST.ss[p.name];return `<div class="ss-card ${sub?'done':'waiting'}"><div class="ss-name ${p.c}">${p.name}</div><div class="ss-badge">${sub?'✅ 入札済み':'⏳ 未入札'}</div></div>`;}).join('')+`</div>`;
+}
+async function submitBid(){
+  const v=document.getElementById('bid-sel').value; if(!v){alert('大学を選択してください');return;}
+  ST.sd[localPlayer]=v;ST.ss[localPlayer]=true;
+  await patch({['sd/'+localPlayer]:v,['ss/'+localPlayer]:true});
+  rDraft();
+}
+async function openBid(){ST.so=true;commitUncontested();await pushFull();rDraft();}
+
+// ---- ドラフト1位: 開票・あみだ ----
+let conflictList=[];
+function rReveal(){
+  const pending=getPendingConflicts();
+  let h=`<div class="hero"><div class="hr">ドラフト1位 — 開票</div><div class="hd">${pending.length>0?'⚠️ 競合あり（あみだで解決）':'✅ 全員の1位が確定'}</div></div><div class="rv-grid">`;
+  PL.forEach(p=>{const my=Object.entries(ST.pk).find(([,v])=>v.pl===p.name&&v.ri===0);const s=my?my[0]:(ST.sd[p.name]||'？');const u=UMAP[s];const isC=pending.some(c=>c.players.includes(p.name));const isOk=!!my;
+    h+=`<div class="rv-card ${isC?'conflict':isOk?'ok':''}"><div class="rv-player ${p.c}">${p.name}</div><div class="rv-school">${s}</div>${u?`<div class="rv-r1">${u.note} / D${rankOf(s)+1}</div>`:''}<div>${isOk?'<span class="rv-tag tag-ok">✅ 確定</span>':isC?'<span class="rv-tag tag-ng">⚠️ 競合</span>':'<span class="rv-tag" style="background:var(--s3);color:var(--muted)">再指名待ち</span>'}</div></div>`;});
+  h+=`</div>`;
+  if(pending.length>0){
+    conflictList=pending;
+    h+=`<div class="sl">あみだくじで解決</div>`;
+    pending.forEach((c,idx)=>{h+=`<div class="cfl-box"><div class="cfl-title">🎲 「${c.school}」が競合（${c.players.length}人）</div><div class="cfl-players">`+c.players.map(n=>{const p=plr(n);return`<span class="cfl-p" style="color:${p.col};border-color:${p.col}44;background:${p.col}15">${n}</span>`;}).join('')+`</div><button class="btn btn-g bblock" onclick="showAmidaByIdx(${idx})">🎲 あみだくじを引く</button></div>`;});
+  }else if(r0done()){
+    h+=`<div class="alrt alrt-g" style="text-align:center;margin-top:8px">全員の1位が確定しました！<br><button class="btn btn-g" style="margin-top:8px" onclick="finishRank0()">ドラフト2位へ進む →</button></div>`;
+  }else if(ST.snr.length>0){
+    h+=`<div class="alrt" style="text-align:center;margin-top:8px">⚠️ 外れた <strong>${ST.snr.join('・')}さん</strong> は残りから再指名<br><button class="btn btn-g" style="margin-top:8px" onclick="goRepick()">🔄 再指名へ進む →</button></div>`;
+  }
+  const conf=Object.entries(ST.pk).filter(([,v])=>v.ri===0);
+  if(conf.length){h+=`<div class="sl" style="margin-top:14px">1位 確定済み (${conf.length}/4)</div>`;conf.forEach(([s,v])=>{const p=plr(v.pl);h+=`<div class="mr"><span class="${p.c}" style="font-weight:700;width:42px">${v.pl}</span><strong>${s}</strong></div>`;});}
+  return h;
+}
+function goRepick(){ST.snro=false;ST.snrd={};ST.snrs={};pushFull();rDraft();}
+
+// 再指名（外れた人が残りから選ぶ）
+function getRepickConflicts(){
+  const taken=new Set(Object.keys(ST.pk));const grp={};
+  Object.entries(ST.snrd).forEach(([pl,s])=>{if(taken.has(s))return;(grp[s]=grp[s]||[]).push(pl);});
+  return Object.entries(grp).filter(([,ps])=>ps.length>1).map(([s,ps])=>({school:s,players:ps}));
+}
+function ssRepickStatusHtml(){
+  return `<div class="ss-grid">`+ST.snr.map(name=>{const p=plr(name);const sub=ST.snrs[name];return `<div class="ss-card ${sub?'done':'waiting'}"><div class="ss-name ${p.c}">${name}</div><div class="ss-badge">${sub?'✅ 選択済み':'⏳ 未選択'}</div></div>`;}).join('')+`</div>`;
+}
+function rRepickSelect(){
+  const allSub=ST.snr.every(n=>ST.snrs[n]);
+  const av=rem();
+  if(!localPlayer||!ST.snr.includes(localPlayer)){
+    let h=`<div class="hero"><div class="hr">ドラフト1位 — 再指名</div><div class="hd">あみだで外れた方は残りから再指名</div><div class="hn">🔒 非公開で選択 → 一斉開票（再び被れば あみだ）</div></div><div class="pl-grid">`;
+    ST.snr.forEach(name=>{const p=plr(name);const sub=ST.snrs[name];h+=`<button class="pl-btn" style="color:${p.col};border-color:${p.col}44" onclick="setLocalPlayer('${name}')" ${sub?'disabled':''}>${name}<div class="pl-btn-sub">${sub?'✅ 選択済み':'▶ 再指名'}</div></button>`;});
+    h+=`</div>`+ssRepickStatusHtml();
+    if(allSub)h+=`<button class="btn btn-g bblock btn-big" onclick="openRepick()">🎯 開票する</button>`;
+    return h;
+  }
+  const me=plr(localPlayer);
+  if(ST.snrs[localPlayer]){
+    const d2=ST.snr.filter(n=>ST.snrs[n]).length;
+    let h=`<div class="hero"><div class="hr" style="font-size:22px">✅ 選択完了</div><div class="hw"><span class="${me.c}">${localPlayer}</span>さんの再指名は送信済み</div></div>`;
+    h+= (d2===ST.snr.length)?`<button class="btn btn-g bblock btn-big" onclick="openRepick()">🎯 全員完了！開票する →</button>`:`<div class="alrt" style="text-align:center">⏳ ${d2}/${ST.snr.length} 人</div>`;
+    h+=ssRepickStatusHtml()+`<button class="btn btn-o bblock" style="margin-top:10px" onclick="setLocalPlayer(null)">← 別の人が操作</button>`;
+    return h;
+  }
+  let h=`<div class="hero"><div class="hr">ドラフト1位 — 再指名</div><div class="hw"><span class="${me.c}">${localPlayer}</span>さんの再指名</div><div class="hn">🔒 残り${av.length}校から選択</div></div>
+  <div style="background:var(--s2);border:1px solid var(--bdr2);border-radius:12px;padding:14px;margin-bottom:12px"><select id="rp-sel" class="dsel"><option value="">-- 大学を選択 --</option>`;
+  av.forEach(u=>{h+=`<option value="${u.n}">${u.n}（${u.note} / D${rankOf(u.n)+1}）</option>`;});
+  h+=`</select></div><button class="btn btn-g bblock btn-big" onclick="submitRepick()">🔒 決定（非公開で送信）</button>`;
+  h+=`<div class="sl" style="margin-top:14px">再指名対象者</div>${ssRepickStatusHtml()}<button class="btn btn-o bblock" style="margin-top:10px" onclick="setLocalPlayer(null)">← 別の人が操作</button>`;
+  return h;
+}
+async function submitRepick(){
+  const v=document.getElementById('rp-sel').value; if(!v){alert('大学を選択してください');return;}
+  ST.snrd[localPlayer]=v;ST.snrs[localPlayer]=true;
+  await patch({['snrd/'+localPlayer]:v,['snrs/'+localPlayer]:true});
+  rDraft();
+}
+async function openRepick(){ST.snro=true;commitRepick();await pushFull();rDraft();}
+function rRepickReveal(){
+  const rPending=getRepickConflicts();
+  let h=`<div class="hero"><div class="hr">再指名 — 開票</div><div class="hd">${rPending.length>0?'⚠️ また競合 — あみだで解決':'✅ 再指名が確定'}</div></div><div class="rv-grid">`;
+  ST.snr.forEach(name=>{const s=ST.snrd[name]||'？';const u=UMAP[s];const isC=rPending.some(c=>c.players.includes(name));const p=plr(name);
+    h+=`<div class="rv-card ${isC?'conflict':''}"><div class="rv-player ${p.c}">${name}</div><div class="rv-school">${s}</div>${u?`<div class="rv-r1">${u.note} / D${rankOf(s)+1}</div>`:''}<div>${isC?'<span class="rv-tag tag-ng">⚠️ 競合</span>':'<span class="rv-tag" style="background:var(--s3);color:var(--muted)">待機中</span>'}</div></div>`;});
+  h+=`</div>`;
+  if(rPending.length>0){conflictList=rPending;h+=`<div class="sl">あみだくじで解決</div>`;rPending.forEach((c,idx)=>{h+=`<div class="cfl-box"><div class="cfl-title">🎲 「${c.school}」が競合（${c.players.length}人）</div><div class="cfl-players">`+c.players.map(n=>{const p=plr(n);return`<span class="cfl-p" style="color:${p.col};border-color:${p.col}44;background:${p.col}15">${n}</span>`;}).join('')+`</div><button class="btn btn-g bblock" onclick="showAmidaByIdx(${idx})">🎲 あみだくじを引く</button></div>`;});}
+  else if(r0done()){h+=`<div class="alrt alrt-g" style="text-align:center;margin-top:8px">全員の1位が確定！<br><button class="btn btn-g" style="margin-top:8px" onclick="finishRank0()">ドラフト2位へ進む →</button></div>`;}
+  const conf=Object.entries(ST.pk).filter(([,v])=>v.ri===0);
+  if(conf.length){h+=`<div class="sl" style="margin-top:14px">1位 確定済み (${conf.length}/4)</div>`;conf.forEach(([s,v])=>{const p=plr(v.pl);h+=`<div class="mr"><span class="${p.c}" style="font-weight:700;width:42px">${v.pl}</span><strong>${s}</strong></div>`;});}
+  return h;
+}
+async function finishRank0(){ST.ri=1;ST.wi=0;ST.sd={};ST.ss={};ST.so=false;ST.snr=[];ST.snrd={};ST.snrs={};ST.snro=false;await pushFull();rDraft();}
+
+// ---- あみだくじ ----
+let amidaContext=null,amidaWinner=null;
+function showAmidaByIdx(idx){const c=conflictList[idx];if(c)showAmida(c.school,c.players);}
+function showAmida(school,players){
+  const cp=players.filter(p=>!ST.pk[school]||ST.pk[school].pl===p);
+  amidaContext={school,players:cp};amidaWinner=null;
+  const ex=ST.amidaResults&&ST.amidaResults[school];
+  document.getElementById('amida-school-name').textContent=`「${school}」の指名権`;
+  document.getElementById('amida-note').textContent=`${cp.join('・')} が競合しています`;
+  document.getElementById('amida-cards').innerHTML=cp.map(n=>{const p=plr(n);return `<div class="amida-card" id="acard-${n}" style="background:${p.col}22;border-color:${p.col}55;color:${p.col}">${n}</div>`;}).join('');
+  if(ex){amidaWinner=ex;document.getElementById('amida-result').textContent=`🎉 ${ex} さんが当選！`;document.getElementById('amida-btn').style.display='none';document.getElementById('amida-confirm').style.display='block';cp.forEach(n=>{const el=document.getElementById('acard-'+n);if(el){el.classList.remove('spin');el.classList.add(n===ex?'win':'lose');}});}
+  else{document.getElementById('amida-result').textContent='';document.getElementById('amida-btn').style.display='block';document.getElementById('amida-btn').textContent='くじを引く！';document.getElementById('amida-btn').disabled=false;document.getElementById('amida-confirm').style.display='none';}
+  document.getElementById('amida-overlay').classList.add('show');
+}
+function startAmida(){
+  if(!amidaContext)return;document.getElementById('amida-btn').disabled=true;
+  const {school,players}=amidaContext;
+  players.forEach(n=>{const el=document.getElementById('acard-'+n);el.classList.add('spin');el.classList.remove('win','lose');});
+  setTimeout(()=>{
+    const w=players[Math.floor(Math.random()*players.length)];amidaWinner=w;
+    players.forEach(n=>{const el=document.getElementById('acard-'+n);el.classList.remove('spin');el.classList.add(n===w?'win':'lose');});
+    document.getElementById('amida-result').textContent=`🎉 ${w} さんが当選！`;
+    document.getElementById('amida-note').textContent=`${w}さんが「${school}」の指名権を獲得`;
+    document.getElementById('amida-btn').style.display='none';document.getElementById('amida-confirm').style.display='block';
+  },1800);
+}
+async function confirmAmida(){
+  if(!amidaContext||!amidaWinner)return;
+  const {school,players}=amidaContext;const winner=amidaWinner;const losers=players.filter(n=>n!==winner);
+  if(!ST.amidaResults)ST.amidaResults={};
+  ST.amidaResults[school]=winner;
+  ST.pk[school]={pl:winner,ri:0};
+  const isRepick=ST.snr.length>0&&players.some(n=>ST.snr.includes(n));
+  if(isRepick){ ST.snr=losers.filter(n=>ST.snr.includes(n)); ST.snrd={};ST.snrs={};ST.snro=false; }
+  else{ losers.forEach(l=>{if(!ST.snr.includes(l))ST.snr.push(l);}); }
+  await pushFull();
+  document.getElementById('amida-overlay').classList.remove('show');
+  amidaContext=null;amidaWinner=null;rDraft();
+}
+
+// ---- ドラフト2〜5位: ウェーバー ----
+function rWaiver(){
+  const order=waiverOrder(ST.ri);
+  if(ST.wi>=order.length){return `<div class="hero"><div class="hr">${RANKS[ST.ri]} 完了</div></div><button class="btn btn-g bblock" onclick="advRnd()">次へ →</button>`;}
+  const cp=order[ST.wi];const cpd=plr(cp);const rm=rem();const bko=bokoOwnerOfRank(ST.ri);
+  const dir=ST.snake?'スネーク':'ウェーバー（固定順）';
+  let h=`<div class="hero"><div class="hr">${RANKS[ST.ri]}指名</div><div class="hd">${dir} — ${order.join('→')}</div><div class="hw">現在: <span class="${cpd.c}">${cp}</span> さんの番</div><div class="hn">${ST.wi+1}/${order.length}人目 ・ 残り ${rm.length}校</div></div>`;
+  if(bko){const bs=bokoOfPlayer(bko);h+=`<div class="alrt" style="font-size:11px">🎓 <b class="${plr(bko).c}">${bko}</b>さんは母校 <b>${bs}</b> を自動指名済み（この巡はスキップ）</div>`;}
+  if(!localPlayer){
+    h+=`<div class="alrt">操作する人を選択</div><div class="pl-grid">`;PL.forEach(p=>{h+=`<button class="pl-btn" style="color:${p.col};border-color:${p.col}44" onclick="setLocalPlayer('${p.name}')">${p.name}</button>`;});h+=`</div>`;return h;
+  }
+  if(localPlayer!==cp){
+    h+=`<div class="alrt alrt-r">今は <strong>${cp}</strong> さんの番。あなた（${localPlayer}）は待機中。</div><button class="btn btn-o bblock" onclick="setLocalPlayer(null)">← 別の人が操作</button>`+thisRoundPicks();return h;
+  }
+  h+=`<div class="sl">指名する大学を選択（全校から）</div><div class="sg">`;
+  rm.forEach(u=>{h+=`<button class="sb" onclick="doPick('${u.n}')"><div class="sn">${u.n} ${schoolBadges(u)}</div><div class="hint-mini">${histMini(u.n)}</div></button>`;});
+  h+=`</div><button class="btn btn-o bblock" style="margin-top:10px;font-size:12px" onclick="undoPick()">↩ 1人前に戻す</button><button class="btn btn-o bblock" style="margin-top:6px" onclick="setLocalPlayer(null)">← 別の人が操作</button>`+thisRoundPicks();
+  return h;
+}
+function thisRoundPicks(){
+  const order=waiverOrder(ST.ri);
+  const t=Object.entries(ST.pk).filter(([,v])=>v.ri===ST.ri).sort((a,b)=>{if(a[1].boko)return -1;if(b[1].boko)return 1;return order.indexOf(a[1].pl)-order.indexOf(b[1].pl);});
+  if(!t.length)return '';
+  let h=`<div class="sl" style="margin-top:14px">${RANKS[ST.ri]} 指名済み</div>`;
+  t.forEach(([s,v])=>{const p=plr(v.pl);h+=`<div class="mr"><span class="${p.c}" style="font-weight:700;width:42px">${v.pl}</span><strong>${s}</strong>${v.boko?' <span class="boko">母校</span>':''}</div>`;});
+  return h;
+}
+async function doPick(school){
+  if(ST.pk[school])return;
+  const order=waiverOrder(ST.ri);const cp=order[ST.wi];
+  ST.pk[school]={pl:cp,ri:ST.ri};ST.wi++;
+  if(ST.wi>=order.length){ST.ri++;ST.wi=0;}
+  await pushFull();rDraft();
+}
+async function advRnd(){ST.ri++;ST.wi=0;await pushFull();rDraft();}
+async function undoPick(){
+  let ri=ST.ri,wi=ST.wi;
+  if(wi>0)wi--; else if(ri>1){ri--;wi=waiverOrder(ri).length-1;} else return;
+  const picker=waiverOrder(ri)[wi];
+  const ent=Object.entries(ST.pk).find(([,v])=>v.ri===ri&&v.pl===picker&&!v.boko);
+  if(ent)delete ST.pk[ent[0]];
+  ST.ri=ri;ST.wi=wi;await pushFull();rDraft();
+}
+function rDone(){
+  let h=`<div class="hero"><div class="hr">🎉 ドラフト完了！</div><div class="hd">全20校の指名が完了しました</div><div class="hn">「指名一覧」で各自の5校を確認できます<br>（当日の採点はExcel。Phase2で採点機能を追加予定）</div></div>`;
+  h+=`<button class="btn btn-g bblock btn-big" onclick="gp('picks',document.querySelectorAll('.nb')[1])">📋 指名一覧へ →</button>`;
+  return h;
+}
+
+// ==============================
+// RENDER: PICKS
+// ==============================
+function rPicks(){
+  const el=document.getElementById('pg-picks');
+  let h=`<div class="alrt" style="text-align:center;font-size:11px">ウェーバー基準順（夏下位から）: ${ST.dorder.map(n=>{const p=plr(n);return`<span class="${p.c}" style="font-weight:700">${n}</span>`;}).join(' → ')}</div>`;
+  h+=`<div class="pw">`;
+  PL.forEach(p=>{
+    const pks=ppk(p.name);
+    h+=`<div class="pc ${p.bg} ${p.bc}"><div class="pp ${p.c}">${p.name}<span class="pcnt">${pks.length}/5校</span></div>`;
+    if(!pks.length)h+=`<div style="font-size:11px;color:var(--muted)">未指名</div>`;
+    else pks.forEach(([s,v])=>{h+=`<div class="pi"><span class="rt rt${v.ri+1}">${v.ri+1}位</span><span style="flex:1">${s}${v.boko?' <span class="boko">母校</span>':''}</span></div>`;});
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  const rm=rem();
+  if(rm.length){h+=`<div class="sl" style="margin-top:13px">未指名の大学 (${rm.length}校)</div><div class="sg">`;rm.forEach(u=>{h+=`<div class="sb" style="cursor:default;opacity:.55"><div class="sn">${u.n} ${schoolBadges(u)}</div></div>`;});h+=`</div>`;}
+  el.innerHTML=h;
+}
+
+// ==============================
+// RENDER: HISTORY DB
+// ==============================
+let histFilter='';
+function rHist(){
+  const el=document.getElementById('pg-hist');
+  let h=`<div class="backbar"><button class="backbtn" onclick="gp('menu')">← メニュー</button><div style="font-weight:700;font-size:13px">履歴DB</div></div>`;
+  h+=`<div class="alrt" style="font-size:11px;line-height:1.7">🏃 過去18年（第85〜102回）の指名履歴。各大学を誰が何位で取ってきたか・平均巡・傾向。2027出場20校を上に表示。</div>`;
+  h+=`<input class="searchbox" id="hist-search" placeholder="大学名で検索…" value="${histFilter}" oninput="histFilter=this.value;rHist();document.getElementById('hist-search').focus()">`;
+  const f=histFilter.trim();const match=n=>!f||n.includes(f);
+  const ent=UNIV.map(u=>u.n).filter(match);
+  if(ent.length){h+=`<div class="sl">2027出場校（シード順）</div>`;ent.forEach(n=>h+=histCard(n,UMAP[n].sr));}
+  const past=Object.keys(HIST).filter(n=>!UMAP[n]&&match(n));
+  if(past.length){h+=`<div class="sl" style="margin-top:16px">過去の出場校（2027不在）</div>`;past.forEach(n=>h+=histCard(n,null));}
+  el.innerHTML=h;
+}
+function histCard(name,rank){
+  const h=HIST[name];if(!h)return '';
+  const c=h.c||{};const tot=(c.新井||0)+(c.若林||0)+(c.本川||0)+(c.太田||0)+(c.橋爪||0)||1;
+  const u=UMAP[name];
+  const colOf={'新井':'#b06fe0','若林':'#4a90e2','本川':'#E50914','太田':'#3ecf8e','橋爪':'#888'};
+  const bars=['新井','若林','本川','太田','橋爪'].map(p=>{const w=(c[p]||0)/tot*100;return w>0?`<div class="hc-bar" style="width:${w}%;background:${colOf[p]}"></div>`:'';}).join('');
+  const cbars=['新井','若林','本川','太田'].map(p=>`<span class="cb"><span class="dotc" style="background:${colOf[p]}"></span>${p}${c[p]||0}</span>`).join('');
+  const yrs=Object.keys(h.y||{}).map(Number).sort((a,b)=>b-a);
+  const yhtml=yrs.map(y=>{const [who,jun]=h.y[y].split(':');const p=plr(who);const col=p?p.col:'#888';return `<div class="hc-yr"><div class="yy">${y}</div><div class="yw" style="color:${col}">${who}</div><div class="yy">${jun==='0'?'—':jun+'位'}</div></div>`;}).join('');
+  const sb=u?`${u.seed?'<span class="seedb seed-s">シード</span>':'<span class="seedb seed-y">予選</span>'}<span class="dcls">D${rankOf(name)+1}</span>${u.boko?`<span class="boko">${u.boko}母校</span>`:''}`:'';
+  return `<div class="hc" id="hc-${name}"><div class="hc-head" onclick="document.getElementById('hc-${name}').classList.toggle('open')">${rank?`<div class="hc-rank">${rank}</div>`:'<div class="hc-rank">·</div>'}<div><div class="hc-nm">${name} ${sb}</div></div><div class="hc-meta">出${h.n}回 ・ 平均${h.a!=null?h.a.toFixed(2):'-'}巡<br>${h.t||''}</div></div><div class="hc-bars">${bars}</div><div class="hc-body"><div class="cbars">${cbars}</div><div class="hc-trend" style="margin-top:9px">傾向: ${h.t||'—'}</div><div class="hc-yrs">${yhtml}</div></div></div>`;
+}
+
+// ==============================
+// RENDER: SETTINGS
+// ==============================
+function rCfg(){
+  const el=document.getElementById('pg-cfg');
+  const started=Object.values(ST.pk).some(v=>!v.boko)||ST.so||Object.keys(ST.ss).length>0;
+  let h=`<div class="backbar"><button class="backbtn" onclick="gp('menu')">← メニュー</button><div style="font-weight:700;font-size:13px">設定</div></div>`;
+  h+=`<div class="card"><div class="ch">ウェーバー基準順（下位から）</div><div class="alrt" style="font-size:11px">2026夏の最終順位の<b>下位から</b>。母校を持つ人はそのランクの巡をスキップ。${started?'<br><span style="color:#fca5a5">⚠️ ドラフト開始後です。</span>':''}</div>`;
+  ST.dorder.forEach((n,i)=>{const p=plr(n);h+=`<div class="ord-row"><div class="ord-no">${i+1}</div><div class="ord-nm ${p.c}">${n}</div><div class="ord-btns"><button class="ord-mv" onclick="moveOrder(${i},-1)" ${i===0?'disabled':''}>↑</button><button class="ord-mv" onclick="moveOrder(${i},1)" ${i===3?'disabled':''}>↓</button></div></div>`;});
+  h+=`<label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;cursor:pointer"><input type="checkbox" ${ST.snake?'checked':''} onclick="toggleSnake(this.checked)"> スネーク（巡ごとに順を反転）にする ${ST.snake?'<span class="c1">ON</span>':'<span style="color:var(--muted)">OFF＝毎巡同じ順</span>'}</label></div>`;
+  // 各巡の順
+  h+=`<div class="card"><div class="ch">指名の流れ</div><div style="font-size:11px;color:var(--muted);line-height:2">`;
+  h+=`ドラフト1位: 一斉入札（母校以外・全校／被り＝あみだ）<br>`;
+  for(let ri=1;ri<=4;ri++){const b=bokoOwnerOfRank(ri);h+=`ドラフト${ri+1}位: ${waiverOrder(ri).join(' → ')}${b?`（${b}=母校${bokoOfPlayer(b)}を自動指名）`:''}<br>`;}
+  h+=`</div></div>`;
+  // ランク分類
+  h+=`<div class="card"><div class="ch">ドラフト順位ランク（出場20校）</div><div class="rkbox">`;
+  for(let ri=0;ri<5;ri++){h+=`<div class="rkcell"><b>D${ri+1}（ドラフト${ri+1}位級）</b><br>${rankSchools(ri).map(u=>u.n.replace('大学','').replace('大','')+(u.boko?'★':'')).join('・')}</div>`;}
+  h+=`</div><div class="hint-mini" style="margin-top:6px">★=母校。D値は学校の格付け（2026成績・予選会順位ベース）。母校はそのD値の巡で自動指名。</div></div>`;
+  h+=`<div class="card"><div class="ch">このデバイスの操作者</div><div style="font-size:12px;color:var(--muted);margin-bottom:9px">現在: <b>${localPlayer||'未設定'}</b></div><div class="pl-grid" style="margin:0">`;
+  PL.forEach(p=>{h+=`<button class="pl-btn" style="color:${p.col};border-color:${p.col}${localPlayer===p.name?'':'44'};${localPlayer===p.name?'background:'+p.col+'22':''}" onclick="setLocalPlayer('${p.name}')">${p.name}</button>`;});
+  h+=`</div><button class="btn btn-o bblock" style="margin-top:8px" onclick="setLocalPlayer(null)">クリア</button></div>`;
+  h+=`<div class="card"><div class="ch">リセット</div><div class="alrt alrt-r" style="font-size:11px">全員の指名・入札を消去して最初から（母校は自動で再セット）。全デバイス共通。</div><button class="btn btn-r bblock" onclick="doReset()">🗑 ドラフトをリセット</button></div>`;
+  h+=`<div class="card"><div class="ch">情報</div><div style="font-size:11px;color:var(--muted);line-height:1.9">DBキー: hakone2027 ・ 第103回箱根駅伝（2027/1/2-3）<br>出場: シード10＋予選会10＝20校（学生連合は指名対象外）<br>母校: 本川=中央・新井=専修・若林=大東文化（太田=一橋は不出場）<br>採点はExcel管理（Phase2で機能追加予定）</div></div>`;
+  el.innerHTML=h;
+}
+async function moveOrder(i,d){const j=i+d;if(j<0||j>3)return;const a=ST.dorder.slice();[a[i],a[j]]=[a[j],a[i]];ST.dorder=a;await patch({dorder:a});rAll();}
+async function toggleSnake(v){ST.snake=!!v;await patch({snake:ST.snake});rAll();}
+async function doReset(){
+  if(!confirm('本当に全ての指名・入札をリセットしますか？（母校は自動で再セットされます）'))return;
+  const keep=ST.dorder.slice(),ks=ST.snake;
+  ST=EMPTY_ST();ST.dorder=keep;ST.snake=ks;
+  try{localStorage.removeItem(BKEY);}catch(e){}
+  await window._fbSet(ST);rAll();
+}
+
+// ==============================
+// PHASE2: 採点エンジン
+// ==============================
+const ownerOf=un=>ST.pk[un]?ST.pk[un].pl:null;
+const colOfP=n=>{const p=plr(n);return p?p.col:'#888';};
+function evPastList(p){return (EV_PAST[p]||[]).slice();}
+// ボーナス定義（内訳タブ用）
+const BONUS_DEFS=[
+  {key:'oufuku', name:'往路成績', desc:'優勝+5 / 2位+3 / 3位+1', kind:'team'},
+  {key:'seed',   name:'シード±5', desc:'前回シード校が11位以下→−5 / 予選校が10位以内→+5', kind:'team'},
+  {key:'ku1',    name:'1区順位点', desc:'10−0.5×(順位−1)', kind:'team'},
+  {key:'ku1g',   name:'1区・学生連合ペナルティ', desc:'学生連合より遅い→−1', kind:'team'},
+  {key:'climb',  name:'山登りランクアップ', desc:'5区で抜いた数×1（加点のみ）', kind:'team'},
+  {key:'downhill',name:'復路一斉・山下りトップ', desc:'一斉組で6区最初にゴール→+3', kind:'team'},
+  {key:'drama',  name:'復路鶴見のドラマ', desc:'9区繰り上げ組で鶴見最初→+3', kind:'team'},
+  {key:'ku17',   name:'復路 区間17位', desc:'各復路区で区間17位→+2', kind:'team'},
+  {key:'kuri',   name:'繰り上げスタート', desc:'復路の繰り上げ中継所ごと→−3', kind:'team'},
+  {key:'cm',     name:'CM明け', desc:'9:30/12:00以降のCM明けに映る→+3（最大+6）', kind:'team'},
+  {key:'waka',   name:'若林さん現地チャレンジ', desc:'若林本人がTVに映れば+10（若林限定）', kind:'player'},
+  {key:'ev',     name:'大人エレベーター', desc:'今年ズバリ+10 / 過去予想者が出演+5×回数', kind:'player'},
+];
+const BONUS_NAME={}; BONUS_DEFS.forEach(b=>BONUS_NAME[b.key]=b.name);
+// cp属性: 各ボーナスが確定するチェックポイント（グラフの途中加算用）
+function computeScores(){
+  const R=ST.res, ord=R.ord||{};
+  const team={}; UNIV.forEach(u=>team[u.n]={base:null,bonus:[],total:0});
+  const addT=(un,key,pts,cp)=>{ if(!pts||!team[un])return; team[un].bonus.push({key,pts,cp}); team[un].total+=pts; };
+  const fin=ord['c10']||{};
+  const finEntered=Object.keys(fin).length>0;
+  UNIV.forEach(u=>{
+    const n=u.n;
+    if(fin[n]!=null){ team[n].base=21-fin[n]; team[n].total+=team[n].base; }
+    const ow=(ord['c5']||{})[n];
+    if(ow===1)addT(n,'oufuku',5,'c5');else if(ow===2)addT(n,'oufuku',3,'c5');else if(ow===3)addT(n,'oufuku',1,'c5');
+    if(fin[n]!=null){ if(u.seed&&fin[n]>=11)addT(n,'seed',-5,'c10'); if(!u.seed&&fin[n]<=10)addT(n,'seed',5,'c10'); }
+    const t1=(ord['c1']||{})[n];
+    if(t1){ addT(n,'ku1',10-0.5*(t1-1),'c1'); if(R.gaku!=null&&t1>R.gaku)addT(n,'ku1g',-1,'c1'); }
+    const o4=(ord['c4']||{})[n], o5=(ord['c5']||{})[n];
+    if(o4&&o5&&o4>o5)addT(n,'climb',o4-o5,'c5');
+    RELAYCP.forEach(cp=>{ if((R.kuri[cp.k]||{})[n])addT(n,'kuri',-3,cp.k); });
+    [6,7,8,9,10].forEach(k=>{ if(R.ku17[k]===n||R.ku17[String(k)]===n)addT(n,'ku17',2,'c'+k); });
+    if((R.cm.e1||{})[n])addT(n,'cm',3,'c2');
+    if((R.cm.e2||{})[n])addT(n,'cm',3,'c7');
+  });
+  // 山下りトップ: 一斉組で復路小田原(c6)最小
+  const isseiT=Object.keys(R.issei||{}).filter(n=>R.issei[n]&&UMAP[n]);
+  { const o6=ord['c6']||{}; let best=null,bv=99; isseiT.forEach(n=>{if(o6[n]&&o6[n]<bv){bv=o6[n];best=n;}}); if(best)addT(best,'downhill',3,'c6'); }
+  // 鶴見ドラマ: 戸塚(c8)繰り上げ組で復路鶴見(c9)最小
+  const dramaT=Object.keys((R.kuri||{}).c8||{}).filter(n=>R.kuri.c8[n]&&UMAP[n]);
+  { const o9=ord['c9']||{}; let best=null,bv=99; dramaT.forEach(n=>{if(o9[n]&&o9[n]<bv){bv=o9[n];best=n;}}); if(best)addT(best,'drama',3,'c9'); }
+  // プレイヤー集計
+  const player={}; PL.forEach(p=>player[p.name]={teamPts:0,bonus:[],total:0,univs:[]});
+  Object.entries(ST.pk).forEach(([un,v])=>{ const pl=v.pl; if(!player[pl])return; player[pl].univs.push(un); player[pl].teamPts+=team[un]?team[un].total:0; });
+  PL.forEach(p=>player[p.name].total=player[p.name].teamPts);
+  const addP=(pl,key,pts,cp)=>{ if(!pts||!player[pl])return; player[pl].bonus.push({key,pts,cp}); player[pl].total+=pts; };
+  if(R.waka)addP('若林','waka',10,'c5');
+  const guest=(R.ev.guest||'').trim();
+  if(guest)PL.forEach(p=>{ const n=p.name; const preds=(R.ev.preds[n]||[]).map(s=>(s||'').trim()); let b=0;
+    if(preds.includes(guest))b+=10; const pc=evPastList(n).filter(x=>x===guest).length; if(pc)b+=5*pc; addP(n,'ev',b,'c10'); });
+  return {team,player,finEntered,guest};
+}
+// グラフ用: 各CPでのプレイヤー途中ポイント（基本点=21−途中順位は繰り越し）
+function graphSeries(){
+  const R=ST.res, ord=R.ord||{};
+  const S=computeScores();
+  const cpIdx={}; CP.forEach((c,i)=>cpIdx[c.k]=i);
+  // 入力済みの最終CP indexまで描画
+  let maxI=-1; CP.forEach((c,i)=>{ if(ord[c.k]&&Object.keys(ord[c.k]).length)maxI=Math.max(maxI,i); });
+  if(maxI<0)return null;
+  // 各univの繰り越し順位
+  const series={}; PL.forEach(p=>series[p.name]=[]);
+  for(let i=0;i<=maxI;i++){
+    const cpk=CP[i].k;
+    const pPts={}; PL.forEach(p=>pPts[p.name]=0);
+    // team寄与
+    Object.entries(ST.pk).forEach(([un,v])=>{
+      const pl=v.pl; if(pPts[pl]===undefined)return;
+      // 繰り越し順位
+      let rk=null; for(let j=i;j>=0;j--){ const o=ord[CP[j].k]; if(o&&o[un]!=null){rk=o[un];break;} }
+      if(rk!=null)pPts[pl]+=(21-rk);
+      // この時点までのteamボーナス
+      (S.team[un]?S.team[un].bonus:[]).forEach(bo=>{ if(cpIdx[bo.cp]!=null&&cpIdx[bo.cp]<=i)pPts[pl]+=bo.pts; });
+    });
+    // playerボーナス
+    PL.forEach(p=>{ (S.player[p.name].bonus||[]).forEach(bo=>{ if(cpIdx[bo.cp]!=null&&cpIdx[bo.cp]<=i)pPts[p.name]+=bo.pts; }); });
+    PL.forEach(p=>series[p.name].push(pPts[p.name]));
+  }
+  return {series,maxI,labels:CP.slice(0,maxI+1).map(c=>c.lbl)};
+}
+
+// ==============================
+// PHASE2: 結果入力
+// ==============================
+let inputTab='ord', inputCP='c1';
+function flashSaved(){const el=document.getElementById('saveflash');if(!el)return;el.classList.add('show');clearTimeout(window._sft);window._sft=setTimeout(()=>el.classList.remove('show'),900);}
+function resPatch(path,val){
+  const parts=path.split('/'); let o=ST.res;
+  for(let i=0;i<parts.length-1;i++){ if(o[parts[i]]==null||typeof o[parts[i]]!=='object')o[parts[i]]={}; o=o[parts[i]]; }
+  const last=parts[parts.length-1];
+  if(val===null||val===''||val===undefined)delete o[last]; else o[last]=val;
+  patch({['res/'+path]:(val===''||val===undefined?null:val)});
+  flashSaved();
+}
+function setInputTab(t){inputTab=t;rInput();}
+function setInputCP(k){inputCP=k;rInput();}
+function rInput(){
+  const el=document.getElementById('pg-input'); if(!el)return;
+  let h=`<div class="alrt" style="font-size:11px;line-height:1.7">📝 4人全員がリアルタイムで共同入力できます。入力は即共有・自動採点されます（「順位表」に反映）。</div>`;
+  h+=`<div class="subtabs">`;
+  [['ord','通過順位'],['leg','区間17位・連合'],['event','特別イベント'],['ev','大人EV']].forEach(([k,n])=>{h+=`<button class="subtab ${inputTab===k?'on':''}" onclick="setInputTab('${k}')">${n}</button>`;});
+  h+=`</div>`;
+  if(inputTab==='ord')h+=inpOrd();
+  else if(inputTab==='leg')h+=inpLeg();
+  else if(inputTab==='event')h+=inpEvent();
+  else if(inputTab==='ev')h+=inpEv();
+  el.innerHTML=h;
+}
+function inpOrd(){
+  const R=ST.res;
+  let h=`<div class="cpsel">`;
+  CP.forEach(c=>{const filled=R.ord[c.k]&&Object.keys(R.ord[c.k]).length>0;h+=`<button class="cpchip ${inputCP===c.k?'on':''} ${filled?'filled':''} ${c.final?'final':''}" onclick="setInputCP('${c.k}')">${c.lbl}</button>`;});
+  h+=`</div>`;
+  const cp=CPMAP[inputCP];
+  const cur=R.ord[inputCP]||{};
+  // 重複検出
+  const counts={}; Object.values(cur).forEach(v=>{if(v)counts[v]=(counts[v]||0)+1;});
+  h+=`<div class="sl" style="margin-top:0">${cp.n}（${cp.ku===5?'往路ゴール':cp.ku===10?'フィニッシュ':cp.lbl}）の通過総合順位を入力　<span style="color:var(--mute2)">1〜20</span>${cp.final?'<span class="dcls" style="background:rgba(246,201,69,.2);color:var(--gold);margin-left:6px">最終＝基本点確定</span>':''}</div>`;
+  h+=`<div class="ordgrid">`;
+  UNIV.forEach(u=>{
+    const ow=ownerOf(u.n); const v=cur[u.n]!=null?cur[u.n]:'';
+    const dup=v&&counts[v]>1;
+    h+=`<div class="ordrow"><input class="ordinp ${dup?'dup':''}" type="number" min="1" max="20" inputmode="numeric" value="${v}" onchange="onOrd('${inputCP}','${u.n}',this.value)">`;
+    h+=`<div class="onm">${u.n.replace('大学','').replace('大','')} <span class="obadge" style="background:${rankClr(u.n)}">D${rankOf(u.n)+1}</span></div>`;
+    h+= ow?`<span class="ownerbadge" style="background:${colOfP(ow)}22;color:${colOfP(ow)}">${ow}</span>`:`<span class="ownerbadge" style="background:var(--s3);color:var(--muted)">—</span>`;
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  const dups=Object.entries(counts).filter(([,c])=>c>1);
+  if(dups.length)h+=`<div class="alrt alrt-r" style="margin-top:10px;font-size:11px">⚠️ 同じ順位が重複: ${dups.map(([v,c])=>v+'位×'+c).join(' / ')}</div>`;
+  h+=`<div class="hint-mini" style="margin-top:8px">●=入力済み。基本点・往路・シード・1区点・山登り等はこの通過順位から自動計算されます。</div>`;
+  return h;
+}
+function rankClr(un){const r=rankOf(un);return ['rgba(229,9,20,.25)','rgba(30,58,95,.5)','rgba(6,78,59,.5)','rgba(69,26,3,.6)','rgba(76,5,25,.6)'][r]||'var(--s3)';}
+function onOrd(cp,un,val){ let v=parseInt(val,10); if(isNaN(v)||v<1){resPatch('ord/'+cp+'/'+un,null);} else {if(v>20)v=20; resPatch('ord/'+cp+'/'+un,v);} rInput(); rRank(); }
+function inpLeg(){
+  const R=ST.res;
+  let h=`<div class="card"><div class="ch">復路 区間17位（+2点）</div><div class="alrt" style="font-size:11px">復路各区（6〜10区）で区間順位が17位だったチーム。各区ごと最大+10点。</div>`;
+  [6,7,8,9,10].forEach(k=>{
+    const cur=R.ku17[k]||R.ku17[String(k)]||'';
+    h+=`<div class="mr"><span style="width:44px;font-weight:700;font-size:12px">${k}区</span><select class="dsel" style="flex:1" onchange="onKu17(${k},this.value)"><option value="">— 17位のチーム —</option>`;
+    UNIV.forEach(u=>{h+=`<option value="${u.n}" ${cur===u.n?'selected':''}>${u.n}</option>`;});
+    h+=`</select></div>`;
+  });
+  h+=`</div>`;
+  h+=`<div class="card"><div class="ch">1区・学生連合ペナルティ</div><div class="alrt" style="font-size:11px">1区で学生連合（関東学生連合）より<b>遅かった</b>チームは一律−1点。学生連合より<b>速かった（先着した）チーム数</b>を入力（この数より下の順位が−1）。</div>`;
+  h+=`<div class="mr"><span style="flex:1;font-size:12px">学生連合より速かったチーム数</span><input class="ordinp" type="number" min="0" max="20" style="width:64px" value="${R.gaku!=null?R.gaku:''}" onchange="onGaku(this.value)"></div>`;
+  h+=`<div class="hint-mini" style="margin-top:6px">例：「5」なら1区順位6位以降のチームが各−1点。空欄なら適用なし。</div></div>`;
+  return h;
+}
+function onKu17(k,v){ resPatch('ku17/'+k, v||null); rRank(); }
+function onGaku(v){ let n=parseInt(v,10); if(isNaN(n)){ST.res.gaku=null;patch({'res/gaku':null});flashSaved();} else {if(n<0)n=0;if(n>20)n=20;ST.res.gaku=n;patch({'res/gaku':n});flashSaved();} rInput(); rRank(); }
+function inpEvent(){
+  const R=ST.res;
+  let h='';
+  // 若林現地
+  h+=`<div class="card"><div class="ch">若林さん現地チャレンジ（+10点・若林限定）</div><div class="flagrow ${R.waka?'on':''}" onclick="onWaka()"><div class="fk">${R.waka?'✓':''}</div><div>若林さんが当日TVに映った → 若林に+10点</div></div></div>`;
+  // CM明け
+  h+=`<div class="card"><div class="ch">CM明け（各+3点・最大+6）</div><div class="alrt" style="font-size:11px">9:30以降／12:00以降、最初にCM明けで中継に戻った瞬間に映っていたチーム（複数可）。</div>`;
+  [['e1','① 9:30以降のCM明け'],['e2','② 12:00以降のCM明け']].forEach(([ek,lbl])=>{
+    h+=`<div class="sl">${lbl}</div><div class="sg">`;
+    UNIV.forEach(u=>{const on=(R.cm[ek]||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onCm('${ek}','${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','').replace('大','')}</div></div>`;});
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  // 一斉スタート組
+  h+=`<div class="card"><div class="ch">復路一斉スタート組</div><div class="alrt" style="font-size:11px">往路1位フィニッシュから10分を超えて、復路を一斉スタートしたチーム。この組の中で6区を最初にゴールしたチームに+3（山下りトップ）。</div><div class="sg">`;
+  UNIV.forEach(u=>{const on=(R.issei||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onIssei('${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','').replace('大','')}</div></div>`;});
+  h+=`</div></div>`;
+  // 繰り上げ中継所ごと
+  h+=`<div class="card"><div class="ch">繰り上げスタート（各中継所 −3点）</div><div class="alrt" style="font-size:11px">復路の各中継所で襷が渡らず繰り上げになったチーム（中継所ごとに−3）。戸塚で繰り上げた組は「鶴見のドラマ」(+3)対象。</div>`;
+  RELAYCP.forEach(cp=>{
+    h+=`<div class="sl">${cp.n.replace('復路 ','')}中継所</div><div class="sg">`;
+    UNIV.forEach(u=>{const on=(R.kuri[cp.k]||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onKuri('${cp.k}','${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','').replace('大','')}</div></div>`;});
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  return h;
+}
+function onWaka(){ ST.res.waka=!ST.res.waka; patch({'res/waka':ST.res.waka}); flashSaved(); rInput(); rRank(); }
+function toggleFlag(path,cur){ resPatch(path, cur?null:1); rInput(); rRank(); }
+function onCm(ek,un){ const cur=(ST.res.cm[ek]||{})[un]; toggleFlag('cm/'+ek+'/'+un,cur); }
+function onIssei(un){ const cur=(ST.res.issei||{})[un]; toggleFlag('issei/'+un,cur); }
+function onKuri(cp,un){ const cur=(ST.res.kuri[cp]||{})[un]; toggleFlag('kuri/'+cp+'/'+un,cur); }
+function inpEv(){
+  const R=ST.res;
+  let h=`<div class="card"><div class="ch">大人エレベーター 実際の出演者</div><div class="alrt" style="font-size:11px">サッポロビール「大人エレベーター」CMの今年の出演者。確定したら入力→自動採点。</div>`;
+  h+=`<input class="evinp" placeholder="例：〇〇〇〇" value="${(R.ev.guest||'').replace(/"/g,'&quot;')}" onchange="onGuest(this.value)"></div>`;
+  h+=`<div class="card"><div class="ch">各自の予想（5人ずつ）</div><div class="alrt" style="font-size:11px">ズバリ的中で+10点。過去に予想した人物が出演すれば+5点×回数（過去予想DBはメニューで確認）。</div>`;
+  PL.forEach(p=>{
+    const arr=(R.ev.preds[p.name]||[]);
+    h+=`<div class="evbox"><div style="font-size:12px;font-weight:700;margin-bottom:7px" class="${p.c}">${p.name}</div>`;
+    for(let i=0;i<5;i++){h+=`<input class="evinp" placeholder="予想${i+1}" value="${(arr[i]||'').replace(/"/g,'&quot;')}" onchange="onPred('${p.name}',${i},this.value)">`;}
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  return h;
+}
+function onGuest(v){ ST.res.ev.guest=(v||'').trim(); patch({'res/ev/guest':ST.res.ev.guest}); flashSaved(); rRank(); }
+function onPred(pl,i,v){ const arr=(ST.res.ev.preds[pl]||[]).slice(); arr[i]=(v||'').trim(); ST.res.ev.preds[pl]=arr; patch({['res/ev/preds/'+pl]:arr}); flashSaved(); rRank(); }
+
+// ==============================
+// PHASE2: 順位表
+// ==============================
+let rankView='total';
+function setRankView(v){rankView=v;rRank();}
+function rRank(){
+  const el=document.getElementById('pg-rank'); if(!el)return;
+  let h=`<div class="subtabs">`;
+  [['total','合計順位'],['graph','ポイント変動'],['bonus','ボーナス別内訳']].forEach(([k,n])=>{h+=`<button class="subtab ${rankView===k?'on':''}" onclick="setRankView('${k}')">${n}</button>`;});
+  h+=`</div>`;
+  if(rankView==='total')h+=viewTotal();
+  else if(rankView==='graph')h+=viewGraph();
+  else h+=viewBonus();
+  el.innerHTML=h;
+}
+function viewTotal(){
+  const S=computeScores();
+  const rows=PL.map(p=>({name:p.name,...S.player[p.name]})).sort((a,b)=>b.total-a.total);
+  let h='';
+  rows.forEach((r,i)=>{
+    const col=colOfP(r.name); const pb=r.bonus.reduce((s,b)=>s+b.pts,0);
+    h+=`<div class="rankrow ${i===0?'gold':''}"><div class="rno" style="color:${i===0?'var(--gold)':'var(--muted)'}">${i+1}</div>`;
+    h+=`<div class="rinfo"><div class="rnm" style="color:${col}">${r.name}</div><div class="rsub">チーム計 ${fmtP(r.teamPts)}${pb?` ・ 個人ボーナス ${fmtP(pb)}`:''} ・ ${r.univs.length}校</div></div>`;
+    h+=`<div class="rpts" style="color:${col}">${fmtP(r.total)}<small>pt</small></div></div>`;
+  });
+  if(!S.finEntered)h+=`<div class="hint-mini" style="margin-top:4px;text-align:center">※ まだ途中集計です（最終総合順位＝大手町が未入力）。結果入力が進むと自動更新されます。</div>`;
+  // 各チーム（大学）得点
+  h+=`<div class="sl" style="margin-top:16px">大学別 獲得ポイント</div>`;
+  const trows=UNIV.map(u=>({n:u.n,ow:ownerOf(u.n),t:S.team[u.n].total,base:S.team[u.n].base})).sort((a,b)=>b.t-a.t);
+  trows.forEach(u=>{const c=u.ow?colOfP(u.ow):'#666';h+=`<div class="mr"><span style="width:40px;font-weight:900;font-family:Bebas Neue;font-size:15px;color:${u.t>=0?'#cbd5e1':'#fca5a5'}">${fmtP(u.t)}</span><strong style="flex:1;font-size:12px">${u.n}</strong>${u.ow?`<span class="ownerbadge" style="background:${c}22;color:${c}">${u.ow}</span>`:''}</div>`;});
+  return h;
+}
+const fmtP=n=>(n==null?'0':(Number.isInteger(n)?n:n.toFixed(1)));
+function viewGraph(){
+  const g=graphSeries();
+  if(!g)return `<div class="empty">まだ通過順位が入力されていません。<br>「結果入力 → 通過順位」でデータを入れるとグラフが表示されます。</div>`;
+  const W=640,H=300,padL=34,padR=46,padT=14,padB=28;
+  const n=g.labels.length;
+  let allv=[]; PL.forEach(p=>allv=allv.concat(g.series[p.name]));
+  let mn=Math.min(...allv,0), mx=Math.max(...allv,10);
+  const yr=mx-mn||1; mn-=yr*0.08; mx+=yr*0.08;
+  const X=i=>padL+(n<=1?0:(i*(W-padL-padR)/(n-1)));
+  const Y=v=>padT+(H-padT-padB)*(1-(v-mn)/(mx-mn));
+  let h=`<div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${Math.max(360,n*52)}px;height:auto;display:block">`;
+  // grid Y
+  const ticks=5;
+  for(let t=0;t<=ticks;t++){const val=mn+(mx-mn)*t/ticks;const y=Y(val);h+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#333" stroke-width="1"/><text x="${padL-5}" y="${y+3}" fill="#666" font-size="9" text-anchor="end">${Math.round(val)}</text>`;}
+  // x labels
+  g.labels.forEach((lb,i)=>{h+=`<text x="${X(i)}" y="${H-10}" fill="#999" font-size="9" text-anchor="middle">${lb}</text>`;});
+  // lines
+  PL.forEach(p=>{
+    const s=g.series[p.name]; const pts=s.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+    h+=`<polyline points="${pts}" fill="none" stroke="${p.col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.forEach((v,i)=>{h+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===n-1?3.5:2.2}" fill="${p.col}"/>`;});
+    const lv=s[n-1]; h+=`<text x="${X(n-1)+5}" y="${Y(lv)+3}" fill="${p.col}" font-size="11" font-weight="700">${fmtP(lv)}</text>`;
+  });
+  h+=`</svg><div class="chartlegend">`;
+  PL.forEach(p=>{const cur=g.series[p.name][n-1];h+=`<span class="cl" style="color:${p.col}"><span class="ln" style="background:${p.col}"></span>${p.name} ${fmtP(cur)}</span>`;});
+  h+=`</div></div><div class="hint-mini" style="text-align:center">各中継所の「21−途中総合順位」＋その時点までに確定したボーナスの合計。右端が現在値。</div>`;
+  return h;
+}
+function viewBonus(){
+  const S=computeScores();
+  let h=`<div class="alrt" style="font-size:11px">特別ボーナスごとに、どの大学／プレイヤーに何点入ったか。</div>`;
+  BONUS_DEFS.forEach(bd=>{
+    const rows=[];
+    if(bd.kind==='team'){
+      UNIV.forEach(u=>{ const got=S.team[u.n].bonus.filter(b=>b.key===bd.key).reduce((s,b)=>s+b.pts,0); if(got)rows.push({who:u.n,sub:ownerOf(u.n),pts:got}); });
+    }else{
+      PL.forEach(p=>{ const got=(S.player[p.name].bonus||[]).filter(b=>b.key===bd.key).reduce((s,b)=>s+b.pts,0); if(got)rows.push({who:p.name,sub:null,pts:got}); });
+    }
+    rows.sort((a,b)=>b.pts-a.pts);
+    h+=`<div class="bonuscard"><div class="bonushead"><div class="bttl">${bd.name}</div><div class="bdesc">${bd.desc}</div></div>`;
+    if(!rows.length)h+=`<div class="bonusrow" style="color:var(--mute2)">該当なし</div>`;
+    else rows.forEach(r=>{const c=r.sub?colOfP(r.sub):(bd.kind==='player'?colOfP(r.who):'#888');h+=`<div class="bonusrow"><span class="bu">${r.who}${r.sub?` <span class="ownerbadge" style="background:${c}22;color:${c}">${r.sub}</span>`:''}</span><span class="bp ${r.pts>=0?'pos':'neg'}">${r.pts>=0?'+':''}${fmtP(r.pts)}</span></div>`;});
+    h+=`</div>`;
+  });
+  return h;
+}
+
+// ==============================
+// PHASE2: メニュー
+// ==============================
+function rMenu(){
+  const el=document.getElementById('pg-menu'); if(!el)return;
+  let h=`<button class="menucard" onclick="gp('hist')"><div class="mi"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-3-3-4 4"/></svg></div><div><div class="mt">履歴DB</div><div class="md">過去18年の指名履歴・傾向・平均巡</div></div><div class="mar">›</div></button>`;
+  h+=`<button class="menucard" onclick="gp('cfg')"><div class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div><div class="mt">設定</div><div class="md">ウェーバー順・スネーク・操作者・リセット</div></div><div class="mar">›</div></button>`;
+  h+=`<div class="sl" style="margin-top:16px">大人EV 過去予想DB（採点に使用）</div>`;
+  h+=`<div class="card"><div style="font-size:11px;color:var(--muted);line-height:1.8">各自が過去に予想した人物リスト。この中の人物が今年出演すると+5点×回数。<br><span style="color:var(--mute2)">※Excel「10区」下段より取り込み（記載年のみ・一部）。</span></div>`;
+  PL.forEach(p=>{h+=`<div style="margin-top:9px"><span class="${p.c}" style="font-weight:700;font-size:12px">${p.name}</span><div style="font-size:10px;color:#cbd5e1;line-height:1.7;margin-top:3px">${(EV_PAST[p.name]||[]).join('・')||'—'}</div></div>`;});
+  h+=`</div>`;
+  h+=`<div class="card"><div style="font-size:11px;color:var(--muted);line-height:1.9">過去の大人EV出演者: ${Object.entries(EV_GUESTS).map(([y,g])=>y+' '+g).join(' / ')}</div></div>`;
+  el.innerHTML=h;
+}
+
+// ==============================
+// NAV / INIT
+// ==============================
+function gp(p,btn){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  const pg=document.getElementById('pg-'+p); if(pg)pg.classList.add('on');
+  const navKey=(p==='hist'||p==='cfg')?'menu':p;
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on', b.dataset.pg===navKey));
+  rAll();
+}
+function rAll(){rDraft();rPicks();rInput();rRank();rMenu();rHist();rCfg();}
+window.gp=gp;window.setLocalPlayer=setLocalPlayer;window.submitBid=submitBid;window.openBid=openBid;
+window.showAmidaByIdx=showAmidaByIdx;window.startAmida=startAmida;window.confirmAmida=confirmAmida;
+window.goRepick=goRepick;window.submitRepick=submitRepick;window.openRepick=openRepick;window.finishRank0=finishRank0;
+window.doPick=doPick;window.undoPick=undoPick;window.advRnd=advRnd;
+window.moveOrder=moveOrder;window.toggleSnake=toggleSnake;window.doReset=doReset;window.histFilter='';
+// Phase2 exports
+window.setInputTab=setInputTab;window.setInputCP=setInputCP;window.onOrd=onOrd;window.onKu17=onKu17;window.onGaku=onGaku;
+window.onWaka=onWaka;window.onCm=onCm;window.onIssei=onIssei;window.onKuri=onKuri;window.onGuest=onGuest;window.onPred=onPred;
+window.setRankView=setRankView;
+try{const _lp=localStorage.getItem(LPKEY);localPlayer=PL.some(p=>p.name===_lp)?_lp:null;}catch(e){}
+function boot(){if(!window._fbListen){setTimeout(boot,120);return;}window._fbListen(d=>{mergeData(d);rAll();});}
+boot();rAll();
+</script>
+<script src="appmenu.js"></script>
+</body>
+</html>
