@@ -749,7 +749,7 @@ function rCfg(){
   h+=`</div></div>`;
   // ランク分類
   h+=`<div class="card"><div class="ch">ドラフト順位ランク（出場20校）</div><div class="rkbox">`;
-  for(let ri=0;ri<5;ri++){h+=`<div class="rkcell"><b>D${ri+1}（ドラフト${ri+1}位級）</b><br>${rankSchools(ri).map(u=>u.n.replace('大学','').replace('大','')+(u.boko?'★':'')).join('・')}</div>`;}
+  for(let ri=0;ri<5;ri++){h+=`<div class="rkcell"><b>D${ri+1}（ドラフト${ri+1}位級）</b><br>${rankSchools(ri).map(u=>u.n.replace('大学','')+(u.boko?'★':'')).join('・')}</div>`;}
   h+=`</div><div class="hint-mini" style="margin-top:6px">★=母校。D値は学校の格付け（2026成績・予選会順位ベース）。母校はそのD値の巡で自動指名。</div></div>`;
   h+=`<div class="card"><div class="ch">このデバイスの操作者</div><div style="font-size:12px;color:var(--muted);margin-bottom:9px">現在: <b>${localPlayer||'未設定'}</b></div><div class="pl-grid" style="margin:0">`;
   PL.forEach(p=>{h+=`<button class="pl-btn" style="color:${p.col};border-color:${p.col}${localPlayer===p.name?'':'44'};${localPlayer===p.name?'background:'+p.col+'22':''}" onclick="setLocalPlayer('${p.name}')">${p.name}</button>`;});
@@ -902,7 +902,7 @@ function inpOrd(){
     const ow=ownerOf(u.n); const v=cur[u.n]!=null?cur[u.n]:'';
     const dup=v&&counts[v]>1;
     h+=`<div class="ordrow"><input class="ordinp ${dup?'dup':''}" type="number" min="1" max="20" inputmode="numeric" value="${v}" onchange="onOrd('${inputCP}','${u.n}',this.value)">`;
-    h+=`<div class="onm">${u.n.replace('大学','').replace('大','')} <span class="obadge" style="background:${rankClr(u.n)}">D${rankOf(u.n)+1}</span></div>`;
+    h+=`<div class="onm">${u.n.replace('大学','')} <span class="obadge" style="background:${rankClr(u.n)}">D${rankOf(u.n)+1}</span></div>`;
     h+= ow?`<span class="ownerbadge" style="background:${colOfP(ow)}22;color:${colOfP(ow)}">${ow}</span>`:`<span class="ownerbadge" style="background:var(--s3);color:var(--muted)">—</span>`;
     h+=`</div>`;
   });
@@ -940,19 +940,19 @@ function inpEvent(){
   h+=`<div class="card"><div class="ch">CM明け（各+3点・最大+12）</div><div class="alrt" style="font-size:11px">往路2回＋復路2回。最初にCM明けで中継に戻った瞬間に映っていたチーム（複数可）。</div>`;
   [['o1','往路① CM明け'],['o2','往路② CM明け'],['i1','復路① CM明け'],['i2','復路② CM明け']].forEach(([ek,lbl])=>{
     h+=`<div class="sl">${lbl}</div><div class="sg">`;
-    UNIV.forEach(u=>{const on=(R.cm[ek]||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onCm('${ek}','${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','').replace('大','')}</div></div>`;});
+    UNIV.forEach(u=>{const on=(R.cm[ek]||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onCm('${ek}','${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','')}</div></div>`;});
     h+=`</div>`;
   });
   h+=`</div>`;
   // 一斉スタート組
   h+=`<div class="card"><div class="ch">復路一斉スタート組</div><div class="alrt" style="font-size:11px">往路1位フィニッシュから10分を超えて、復路を一斉スタートしたチーム。この組の中で6区を最初にゴールしたチームに+3（山下りトップ）。</div><div class="sg">`;
-  UNIV.forEach(u=>{const on=(R.issei||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onIssei('${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','').replace('大','')}</div></div>`;});
+  UNIV.forEach(u=>{const on=(R.issei||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onIssei('${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','')}</div></div>`;});
   h+=`</div></div>`;
   // 繰り上げ中継所ごと
   h+=`<div class="card"><div class="ch">繰り上げスタート（各中継所 −3点）</div><div class="alrt" style="font-size:11px">復路の各中継所で襷が渡らず繰り上げになったチーム（中継所ごとに−3）。戸塚で繰り上げた組は「鶴見のドラマ」(+3)対象。</div>`;
   RELAYCP.forEach(cp=>{
     h+=`<div class="sl">${cp.n.replace('復路 ','')}中継所</div><div class="sg">`;
-    UNIV.forEach(u=>{const on=(R.kuri[cp.k]||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onKuri('${cp.k}','${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','').replace('大','')}</div></div>`;});
+    UNIV.forEach(u=>{const on=(R.kuri[cp.k]||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onKuri('${cp.k}','${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','')}</div></div>`;});
     h+=`</div>`;
   });
   h+=`</div>`;
