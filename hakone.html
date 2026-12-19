@@ -881,7 +881,8 @@ function setInputCP(k){inputCP=k;rInput();}
 // ==============================
 let ntvYear=(function(){try{return localStorage.getItem('hakone2027_ntvyear')||'103';}catch(e){return '103';}})();
 let ntvAutoOn=(function(){try{return localStorage.getItem('hakone2027_ntvauto')==='1';}catch(e){return false;}})();
-let ntvProxy=(function(){try{return localStorage.getItem('hakone2027_ntvproxy')||'';}catch(e){return '';}})(); // 自前Cloudflare Worker等のURL（?url= で終わる想定）
+const NTV_PROXY_DEFAULT='https://hakone-ntv.daizmk.workers.dev/?url='; // 自前Cloudflare Worker（ntv.co.jp宛のみ中継）。全端末ゼロ設定で動くよう既定値に焼込み
+let ntvProxy=(function(){try{return localStorage.getItem('hakone2027_ntvproxy')||NTV_PROXY_DEFAULT;}catch(e){return NTV_PROXY_DEFAULT;}})();
 let ntvTimer=null, ntvStatus='未取得', ntvBusy=false;
 const NTV_CODES=['020','030','040','050','060','070','080','090','100','110'];
 const NTV_CODE_CP={'020':'c1','030':'c2','040':'c3','050':'c4','060':'c5','070':'c6','080':'c7','090':'c8','100':'c9','110':'c10'};
