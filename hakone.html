@@ -380,8 +380,8 @@ const DEF_ORDER=['新井','本川','太田','若林']; // 2026夏 最終順位�
 // res: 結果入力（全員共同編集・Firebase同期）
 //  ord{cpKey:{univ:順位}} 各CP通過総合順位 / ku17{ku:univ} 復路区間17位 / gaku 1区で学生連合より速かったチーム数
 //  issei{univ:1} 復路一斉スタート組 / kuri{cpKey:{univ:1}} 繰り上げ中継所ごと
-//  cm{e1:{univ:1},e2:{univ:1}} CM明け2回 / waka 若林現地映った / ev{guest, preds{player:[5]}}
-const EMPTY_RES=()=>({ord:{},ku17:{},gaku:null,issei:{},kuri:{},cm:{e1:{},e2:{}},waka:false,ev:{guest:'',preds:{}}});
+//  cm{o1,o2(往路),i1,i2(復路) each {univ:1}} CM明け4回(往路2+復路2) / waka 若林現地映った / ev{guest, preds{player:[5]}}
+const EMPTY_RES=()=>({ord:{},ku17:{},gaku:null,issei:{},kuri:{},cm:{o1:{},o2:{},i1:{},i2:{}},waka:false,ev:{guest:'',preds:{}}});
 const EMPTY_ST=()=>({ri:0,wi:0,dorder:DEF_ORDER.slice(),snake:true,sd:{},ss:{},so:false,snr:[],snrd:{},snrs:{},snro:false,amidaResults:{},pk:bokoPk(),res:EMPTY_RES()});
 let ST=EMPTY_ST();
 let localPlayer=null;
@@ -410,8 +410,8 @@ function mergeData(d){
   if(!ST.res)ST.res=EMPTY_RES();
   const r=ST.res;
   ['ord','ku17','issei','kuri'].forEach(k=>{if(!r[k]||typeof r[k]!=='object')r[k]={};});
-  if(!r.cm||typeof r.cm!=='object')r.cm={e1:{},e2:{}};
-  if(!r.cm.e1)r.cm.e1={}; if(!r.cm.e2)r.cm.e2={};
+  if(!r.cm||typeof r.cm!=='object')r.cm={};
+  ['o1','o2','i1','i2'].forEach(k=>{ if(!r.cm[k]||typeof r.cm[k]!=='object')r.cm[k]={}; });
   if(!r.ev||typeof r.ev!=='object')r.ev={guest:'',preds:{}};
   if(typeof r.ev.guest!=='string')r.ev.guest='';
   if(!r.ev.preds||typeof r.ev.preds!=='object')r.ev.preds={};
@@ -785,7 +785,7 @@ const BONUS_DEFS=[
   {key:'drama',  name:'復路鶴見のドラマ', desc:'9区繰り上げ組で鶴見最初→+3', kind:'team'},
   {key:'ku17',   name:'復路 区間17位', desc:'各復路区で区間17位→+2', kind:'team'},
   {key:'kuri',   name:'繰り上げスタート', desc:'復路の繰り上げ中継所ごと→−3', kind:'team'},
-  {key:'cm',     name:'CM明け', desc:'9:30/12:00以降のCM明けに映る→+3（最大+6）', kind:'team'},
+  {key:'cm',     name:'CM明け', desc:'往路2回＋復路2回のCM明けに映る→各+3（最大+12）', kind:'team'},
   {key:'waka',   name:'若林さん現地チャレンジ', desc:'若林本人がTVに映れば+10（若林限定）', kind:'player'},
   {key:'ev',     name:'大人エレベーター', desc:'今年ズバリ+10 / 過去予想者が出演+5×回数', kind:'player'},
 ];
@@ -809,8 +809,10 @@ function computeScores(){
     if(o4&&o5&&o4>o5)addT(n,'climb',o4-o5,'c5');
     RELAYCP.forEach(cp=>{ if((R.kuri[cp.k]||{})[n])addT(n,'kuri',-3,cp.k); });
     [6,7,8,9,10].forEach(k=>{ if(R.ku17[k]===n||R.ku17[String(k)]===n)addT(n,'ku17',2,'c'+k); });
-    if((R.cm.e1||{})[n])addT(n,'cm',3,'c2');
-    if((R.cm.e2||{})[n])addT(n,'cm',3,'c7');
+    if((R.cm.o1||{})[n])addT(n,'cm',3,'c2');
+    if((R.cm.o2||{})[n])addT(n,'cm',3,'c3');
+    if((R.cm.i1||{})[n])addT(n,'cm',3,'c7');
+    if((R.cm.i2||{})[n])addT(n,'cm',3,'c8');
   });
   // 山下りトップ: 一斉組で復路小田原(c6)最小
   const isseiT=Object.keys(R.issei||{}).filter(n=>R.issei[n]&&UMAP[n]);
@@ -935,8 +937,8 @@ function inpEvent(){
   // 若林現地
   h+=`<div class="card"><div class="ch">若林さん現地チャレンジ（+10点・若林限定）</div><div class="flagrow ${R.waka?'on':''}" onclick="onWaka()"><div class="fk">${R.waka?'✓':''}</div><div>若林さんが当日TVに映った → 若林に+10点</div></div></div>`;
   // CM明け
-  h+=`<div class="card"><div class="ch">CM明け（各+3点・最大+6）</div><div class="alrt" style="font-size:11px">9:30以降／12:00以降、最初にCM明けで中継に戻った瞬間に映っていたチーム（複数可）。</div>`;
-  [['e1','① 9:30以降のCM明け'],['e2','② 12:00以降のCM明け']].forEach(([ek,lbl])=>{
+  h+=`<div class="card"><div class="ch">CM明け（各+3点・最大+12）</div><div class="alrt" style="font-size:11px">往路2回＋復路2回。最初にCM明けで中継に戻った瞬間に映っていたチーム（複数可）。</div>`;
+  [['o1','往路① CM明け'],['o2','往路② CM明け'],['i1','復路① CM明け'],['i2','復路② CM明け']].forEach(([ek,lbl])=>{
     h+=`<div class="sl">${lbl}</div><div class="sg">`;
     UNIV.forEach(u=>{const on=(R.cm[ek]||{})[u.n];h+=`<div class="flagrow ${on?'on':''}" style="margin:0" onclick="onCm('${ek}','${u.n}')"><div class="fk">${on?'✓':''}</div><div style="font-size:11px">${u.n.replace('大学','').replace('大','')}</div></div>`;});
     h+=`</div>`;
